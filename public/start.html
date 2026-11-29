@@ -66,7 +66,7 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div class="in"><span>Ojusvi · Strategic MF Investments</span><h1>Start your monthly income plan</h1></div></header>
+<header><div class="in"><h1>Start your SEMP</h1></div></header>
 <main>
   <div id="inapp" class="banner" hidden>
     <b>For the best experience, open this page in your phone's browser.</b>
@@ -106,7 +106,7 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
         <div class="actions"><a class="btn small" id="waSave" href="#" target="_blank" rel="noopener">Save on WhatsApp</a><button class="btn small ghost" id="copyResume" type="button">Copy link</button></div>
       </div>
       <h2>A little about you</h2>
-      <label for="gender">Gender<select id="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></label>
+      <label for="gender">Gender<select id="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
       <label for="amount">How much would you like to start with?<input id="amount" type="text" inputmode="numeric" required>
         <span class="hint" id="amountWords">Start small. Watch it work for a few months, then add more.</span></label>
       <p class="err" id="e2"></p>
@@ -374,6 +374,20 @@ async function boot(){const rid=qs.get('r');
     $('resumeNew').onclick=()=>{fresh();$('resume').hidden=true;$('flow').hidden=false;history.replaceState(null,'',location.pathname+(src!=='direct'?'?src='+encodeURIComponent(src):''));go(1)}}
   else{if(!state||state.step>=5&&!qs.get('r'))fresh();$('flow').hidden=false;go(state.step)}}
 boot();
+
+/* Back-button support: each step is a browser history entry */
+(function(){
+  const _go=go;
+  go=function(step){const cur=history.state&&history.state.step;_go(step);
+    if(cur===step)return;
+    if(cur==null)history.replaceState({step:step},'');else history.pushState({step:step},'');};
+  if($('flow')&&!$('flow').hidden&&state)history.replaceState({step:state.step},'');
+  window.addEventListener('popstate',e=>{
+    if(!state||$('flow').hidden)return;
+    if(state.step>=5){history.pushState({step:5},'');return;}   /* submitted: stay on the done screen */
+    const st=e.state&&e.state.step; if(st)_go(st);
+  });
+})();
 </script>
 </body>
 </html>

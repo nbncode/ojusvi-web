@@ -172,7 +172,7 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
 <script src="config.js"></script>
 <script>
 /* Lead backend: dedicated Apps Script (Code.gs). Independent of config.js, which other pages use. */
-const LEAD_URL='https://script.google.com/macros/s/AKfycbzaL7Orlx9XZzEgi2uW1ciPjN7WZdqYsttxBJLi5BSAeWv_8eg_4hma4uvFo7EOjHJr/exec';
+const LEAD_URL='https://script.google.com/macros/s/AKfycbzfKS-k5CyEk_VYqmNKhaIDmBHKcbwRngQNOyhLW5vA-Akmye7BmFMjHprqW064VFNc/exec';
 const leadApi={
   ready:()=>true,
   async post(o){const r=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return r.json()},

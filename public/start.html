@@ -108,6 +108,9 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
       <h2>A little about you</h2>
       <label for="pan">PAN<input id="pan" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="10" placeholder="ABCDE1234F" required><span class="hint">10 characters, as printed on your PAN card.</span></label>
       <div class="banner" id="panWarn" hidden><b>Please verify and ensure that the correct PAN corresponding to the name mentioned on the previous page is provided.</b><span class="hint">If the PAN is correct, tap Continue again.</span></div>
+      <label for="dob">Date of Birth<input id="dob" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD/MM/YYYY" required><span class="hint">DD/MM/YYYY, as on your PAN card.</span></label>
+      <label for="father_name">Father's Name<input id="father_name" autocomplete="off" autocapitalize="words" maxlength="80" required></label>
+      <label for="mother_name">Mother's Name<input id="mother_name" autocomplete="off" autocapitalize="words" maxlength="80" required></label>
       <label for="gender">Gender<select id="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
       <label for="amount">How much would you like to start with?<input id="amount" type="text" inputmode="numeric" required>
         <span class="hint" id="amountWords">Start small. Watch it work for a few months, then add more.</span></label>
@@ -223,7 +226,7 @@ function go(step){state.step=step;save();
   ['f1','f2','f3','f4','done'].forEach((id,i)=>$(id).hidden=(i+1)!==step);
   document.querySelectorAll('.steps div').forEach((d,i)=>d.classList.toggle('on',i<Math.min(step,4)));
   $('stepLabel').textContent=step>4?'Submitted':labels[step];
-  const d=state.data;['name','phone','phone2','email','pan','gender'].forEach(k=>{if(d[k]!=null&&$(k))$(k).value=d[k]});
+  const d=state.data;['name','phone','phone2','email','pan','dob','father_name','mother_name','gender'].forEach(k=>{if(d[k]!=null&&$(k))$(k).value=d[k]});
   if(d.starting_investment){amt.value='₹'+inr(d.starting_investment);$('amountWords').textContent=words(d.starting_investment)}
   document.querySelectorAll('.up').forEach(u=>{if(state.files[u.dataset.kind]){u.classList.add('done');u.querySelector('.st').textContent='Uploaded'}});
   if(step===2&&leadApi.ready()){$('saveBox').hidden=false;const L=resumeLink();$('resumeUrl').textContent=L;
@@ -314,12 +317,29 @@ function panCheck(){const pan=$('pan').value.toUpperCase().replace(/[^A-Z0-9]/g,
     if(w.length&&!w.some(x=>x[0]===pan[4]))why.push('5th character '+pan[4]+' does not match the name');}
   return{pan,type,warn:why.length>0,reason:why.join('; ')}}
 $('pan').addEventListener('input',()=>{const el=$('pan'),v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(el.value!==v)el.value=v;showPanWarn(false);panAck=''});
+/* DOB: DD/MM/YYYY, a real calendar date, not in the future; 18+ for individual PAN holders. */
+function dobCheck(v,individual){const m=String(v||'').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if(!m)return{error:'Enter date of birth as DD/MM/YYYY, for example 05/08/1962.'};
+  const d=+m[1],mo=+m[2],y=+m[3],dt=new Date(y,mo-1,d),now=new Date();
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return{error:'That date of birth does not exist. Check the day and month.'};
+  if(dt>now)return{error:'Date of birth cannot be in the future.'};
+  const age=now.getFullYear()-y-((now.getMonth()<mo-1||(now.getMonth()===mo-1&&now.getDate()<d))?1:0);
+  if(individual&&age<18)return{error:'You must be at least 18 years old to start a SEMP.'};
+  if(age>110)return{error:'Check the year of birth.'};
+  return{value:m[0]}}
+const parentOk=v=>/^[A-Za-z][A-Za-z .'-]{1,79}$/.test(String(v||'').trim());
+$('dob').addEventListener('input',()=>{const el=$('dob'),d=el.value.replace(/\D/g,'').slice(0,8);
+  const v=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d;if(el.value!==v)el.value=v});
 $('f2').onsubmit=e=>{e.preventDefault();const pc=panCheck();if(pc.error){showPanWarn(false);return err(2,pc.error)}
   if(pc.warn&&panAck!==pc.pan){panAck=pc.pan;err(2,'');showPanWarn(true);$('panWarn').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const db=dobCheck($('dob').value,pc.pan[3]==='P');if(db.error)return err(2,db.error);
+  const father_name=$('father_name').value.trim().replace(/\s+/g,' '),mother_name=$('mother_name').value.trim().replace(/\s+/g,' ');
+  if(!parentOk(father_name))return err(2,"Enter your father's name (letters only).");
+  if(!parentOk(mother_name))return err(2,"Enter your mother's name (letters only).");
   const gender=$('gender').value,a=amtVal();
   if(!gender)return err(2,'Select an option for gender.');
   if(!(a>=10000))return err(2,'The minimum to start is ₹10,000.');
-  submitStep(2,2,{pan:pc.pan,pan_type:pc.type,pan_check:pc.warn?'Warned: '+pc.reason+' (user confirmed)':'OK',gender,starting_investment:a},3)};
+  submitStep(2,2,{pan:pc.pan,pan_type:pc.type,pan_check:pc.warn?'Warned: '+pc.reason+' (user confirmed)':'OK',dob:db.value,father_name,mother_name,gender,starting_investment:a},3)};
 $('f3').onsubmit=e=>{e.preventDefault();const miss=[['pan','PAN card'],['aadhaar','Aadhaar'],['cheque','cancelled cheque']].filter(([k])=>!state.files[k]).map(x=>x[1]);
   if(miss.length)return err(3,'Still needed: '+miss.join(', ')+'. Or tap "I will do it later".');submitStep(3,3,{docs_later:''},4)};
 $('docsLater').onclick=()=>submitStep(3,3,{docs_later:'yes'},4);

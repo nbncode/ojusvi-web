@@ -88,7 +88,7 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
 
     <form id="f1" novalidate>
       <h2>Let's start with how to reach you</h2>
-      <label for="name">Full name<input id="name" autocomplete="name" required></label>
+      <label for="name">Full Name As per PAN<input id="name" autocomplete="name" required></label>
       <label for="phone">Mobile number<input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile" maxlength="14" required></label>
       <label for="phone2">Alternate mobile number <span class="hint">(optional)</span><input id="phone2" type="tel" inputmode="numeric" autocomplete="off" placeholder="10-digit mobile" maxlength="14"></label>
       <label for="email">Email<input id="email" type="email" autocomplete="email" required><span class="hint">We will email you a link to continue this form any time.</span></label>
@@ -106,6 +106,8 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
         <div class="actions"><a class="btn small" id="waSave" href="#" target="_blank" rel="noopener">Save on WhatsApp</a><button class="btn small ghost" id="copyResume" type="button">Copy link</button></div>
       </div>
       <h2>A little about you</h2>
+      <label for="pan">PAN<input id="pan" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="10" placeholder="ABCDE1234F" required><span class="hint">10 characters, as printed on your PAN card.</span></label>
+      <div class="banner" id="panWarn" hidden><b>Please verify and ensure that the correct PAN corresponding to the name mentioned on the previous page is provided.</b><span class="hint">If the PAN is correct, tap Continue again.</span></div>
       <label for="gender">Gender<select id="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
       <label for="amount">How much would you like to start with?<input id="amount" type="text" inputmode="numeric" required>
         <span class="hint" id="amountWords">Start small. Watch it work for a few months, then add more.</span></label>
@@ -221,7 +223,7 @@ function go(step){state.step=step;save();
   ['f1','f2','f3','f4','done'].forEach((id,i)=>$(id).hidden=(i+1)!==step);
   document.querySelectorAll('.steps div').forEach((d,i)=>d.classList.toggle('on',i<Math.min(step,4)));
   $('stepLabel').textContent=step>4?'Submitted':labels[step];
-  const d=state.data;['name','phone','phone2','email','gender'].forEach(k=>{if(d[k]!=null&&$(k))$(k).value=d[k]});
+  const d=state.data;['name','phone','phone2','email','pan','gender'].forEach(k=>{if(d[k]!=null&&$(k))$(k).value=d[k]});
   if(d.starting_investment){amt.value='₹'+inr(d.starting_investment);$('amountWords').textContent=words(d.starting_investment)}
   document.querySelectorAll('.up').forEach(u=>{if(state.files[u.dataset.kind]){u.classList.add('done');u.querySelector('.st').textContent='Uploaded'}});
   if(step===2&&leadApi.ready()){$('saveBox').hidden=false;const L=resumeLink();$('resumeUrl').textContent=L;
@@ -288,7 +290,7 @@ $('emailFixYes').onclick=()=>{$('email').value=$('emailFix').dataset.s;hideFix()
 $('emailFixNo').onclick=()=>{emailConfirmed=$('email').value.trim().toLowerCase();hideFix();$('f1').requestSubmit()};
 $('f1').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim(),phone=normPhone($('phone').value),raw2=$('phone2').value.trim();
   const email=$('email').value.trim().toLowerCase();
-  if(name.length<2)return err(1,'Enter your full name.');
+  if(name.length<2)return err(1,'Enter your full name as per PAN.');
   if(!phone)return err(1,'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.');
   let phone2='';if(raw2){phone2=normPhone(raw2);if(!phone2)return err(1,'Alternate mobile must be a valid 10-digit number, or leave it empty.');
     if(phone2===phone)return err(1,'Alternate mobile must be different from your main number.')}
@@ -297,10 +299,27 @@ $('f1').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim(),phone=
   if(c.suggest&&emailConfirmed!==email){err(1,'');$('emailFix').dataset.s=c.suggest;$('emailFixMsg').textContent='Did you mean '+c.suggest+'?';$('emailFix').hidden=false;return}
   hideFix();
   submitStep(1,1,{name,email,phone,phone2,resume_link:leadApi.ready()?resumeLink():''},2)};
-$('f2').onsubmit=e=>{e.preventDefault();const gender=$('gender').value,a=amtVal();
+/* PAN: AAAAA9999A. 4th char = holder type (P = individual). 5th char = initial of surname (individuals).
+   Bad format blocks; non-individual PAN or name-initial mismatch shows a warning, and a second Continue proceeds. */
+const PAN_TYPES={P:'Individual',C:'Company',H:'HUF',F:'Firm / LLP',A:'AOP',T:'Trust',B:'BOI',L:'Local authority',J:'Artificial juridical person',G:'Government'};
+let panAck='';
+function showPanWarn(on){$('panWarn').hidden=!on}
+function panCheck(){const pan=$('pan').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!pan)return{error:'Enter your PAN.'};
+  if(!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan))return{error:'PAN must be 10 characters: 5 letters, 4 digits, then 1 letter (for example ABCDE1234F).'};
+  const t=pan[3];if(!PAN_TYPES[t])return{error:'This does not look like a valid PAN. Please check the 4th character.'};
+  const type=PAN_TYPES[t]+' ('+t+')',why=[];
+  if(t!=='P')why.push('non-individual PAN, '+type);
+  else{const w=String((state.data&&state.data.name)||'').toUpperCase().replace(/[^A-Z ]/g,' ').split(/\s+/).filter(Boolean);
+    if(w.length&&!w.some(x=>x[0]===pan[4]))why.push('5th character '+pan[4]+' does not match the name');}
+  return{pan,type,warn:why.length>0,reason:why.join('; ')}}
+$('pan').addEventListener('input',()=>{const el=$('pan'),v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);if(el.value!==v)el.value=v;showPanWarn(false);panAck=''});
+$('f2').onsubmit=e=>{e.preventDefault();const pc=panCheck();if(pc.error){showPanWarn(false);return err(2,pc.error)}
+  if(pc.warn&&panAck!==pc.pan){panAck=pc.pan;err(2,'');showPanWarn(true);$('panWarn').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const gender=$('gender').value,a=amtVal();
   if(!gender)return err(2,'Select an option for gender.');
   if(!(a>=10000))return err(2,'The minimum to start is ₹10,000.');
-  submitStep(2,2,{gender,starting_investment:a},3)};
+  submitStep(2,2,{pan:pc.pan,pan_type:pc.type,pan_check:pc.warn?'Warned: '+pc.reason+' (user confirmed)':'OK',gender,starting_investment:a},3)};
 $('f3').onsubmit=e=>{e.preventDefault();const miss=[['pan','PAN card'],['aadhaar','Aadhaar'],['cheque','cancelled cheque']].filter(([k])=>!state.files[k]).map(x=>x[1]);
   if(miss.length)return err(3,'Still needed: '+miss.join(', ')+'. Or tap "I will do it later".');submitStep(3,3,{docs_later:''},4)};
 $('docsLater').onclick=()=>submitStep(3,3,{docs_later:'yes'},4);
@@ -380,7 +399,7 @@ boot();
   const _go=go;
   go=function(step){const cur=history.state&&history.state.step;_go(step);
     if(cur===step)return;
-    if(cur==null)history.replaceState({step:step},'');else history.pushState({step:step},'');};
+    if(cur==null){history.replaceState({step:1},'');for(let k=2;k<=step;k++)history.pushState({step:k},'');}else history.pushState({step:step},'');};
   if($('flow')&&!$('flow').hidden&&state)history.replaceState({step:state.step},'');
   window.addEventListener('popstate',e=>{
     if(!state||$('flow').hidden)return;

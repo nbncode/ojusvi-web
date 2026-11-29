@@ -114,6 +114,7 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
       <label for="gender">Gender<select id="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
       <label for="amount">How much would you like to start with?<input id="amount" type="text" inputmode="numeric" required>
         <span class="hint" id="amountWords">Start small. Watch it work for a few months, then add more.</span></label>
+      <label for="payment_mode">Payment Mode<select id="payment_mode" required><option value="">Select</option><option>I can use online net banking comfortably</option><option>I prefer UPI payment</option><option>I will do NEFT/RTGS from bank branch</option></select></label>
       <p class="err" id="e2"></p>
       <div class="actions"><button class="btn ghost" type="button" data-back>Back</button><button class="btn" type="submit">Continue</button></div>
     </form>
@@ -226,7 +227,7 @@ function go(step){state.step=step;save();
   ['f1','f2','f3','f4','done'].forEach((id,i)=>$(id).hidden=(i+1)!==step);
   document.querySelectorAll('.steps div').forEach((d,i)=>d.classList.toggle('on',i<Math.min(step,4)));
   $('stepLabel').textContent=step>4?'Submitted':labels[step];
-  const d=state.data;['name','phone','phone2','email','pan','dob','father_name','mother_name','gender'].forEach(k=>{if(d[k]!=null&&$(k))$(k).value=d[k]});
+  const d=state.data;['name','phone','phone2','email','pan','dob','father_name','mother_name','gender','payment_mode'].forEach(k=>{if(d[k]!=null&&$(k))$(k).value=d[k]});
   if(d.starting_investment){amt.value='₹'+inr(d.starting_investment);$('amountWords').textContent=words(d.starting_investment)}
   document.querySelectorAll('.up').forEach(u=>{if(state.files[u.dataset.kind]){u.classList.add('done');u.querySelector('.st').textContent='Uploaded'}});
   if(step===2&&leadApi.ready()){$('saveBox').hidden=false;const L=resumeLink();$('resumeUrl').textContent=L;
@@ -339,7 +340,8 @@ $('f2').onsubmit=e=>{e.preventDefault();const pc=panCheck();if(pc.error){showPan
   const gender=$('gender').value,a=amtVal();
   if(!gender)return err(2,'Select an option for gender.');
   if(!(a>=10000))return err(2,'The minimum to start is ₹10,000.');
-  submitStep(2,2,{pan:pc.pan,pan_type:pc.type,pan_check:pc.warn?'Warned: '+pc.reason+' (user confirmed)':'OK',dob:db.value,father_name,mother_name,gender,starting_investment:a},3)};
+  const payment_mode=$('payment_mode').value;if(!payment_mode)return err(2,'Select a payment mode.');
+  submitStep(2,2,{pan:pc.pan,pan_type:pc.type,pan_check:pc.warn?'Warned: '+pc.reason+' (user confirmed)':'OK',dob:db.value,father_name,mother_name,gender,starting_investment:a,payment_mode},3)};
 $('f3').onsubmit=e=>{e.preventDefault();const miss=[['pan','PAN card'],['aadhaar','Aadhaar'],['cheque','cancelled cheque']].filter(([k])=>!state.files[k]).map(x=>x[1]);
   if(miss.length)return err(3,'Still needed: '+miss.join(', ')+'. Please upload them to continue.');submitStep(3,3,{docs_later:''},4)};
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(Math.max(1,state.step-1)));

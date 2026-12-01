@@ -395,6 +395,8 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
 .pots3.st-hot #pot-eq .jar{stroke:#ab5637;stroke-width:4}
 .pots3.st-hot .flow-hot,.pots3.st-hot .flow-eq{opacity:1}
 .pots3 .spin{transform-origin:170px 34px;animation:spin 10s linear infinite}
+.cal .bar{opacity:0;transform:scaleY(.2);transform-box:fill-box;transform-origin:bottom;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.cal .bar.on{opacity:1;transform:none}
 .potcap{margin:.5rem .2rem 0;font-weight:600;color:var(--forest);min-height:3em;text-align:center}
 .potsteps{display:grid;gap:.6rem;margin-top:.8rem}
 .potsteps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}
@@ -587,43 +589,23 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
   <div class="wrap">
     <h2>Your savings are kept in three pots</h2>
     <p class="small muted">Equities means investing in companies, through equity mutual funds.</p>
-    <div class="seg" id="potSeg" role="tablist" aria-label="Choose a market situation">
-      <button type="button" data-s="up" class="on">Market up</button>
-      <button type="button" data-s="down">Market down</button>
-      <button type="button" data-s="hot">Market too high</button>
+    <div class="chips" style="margin:.4rem 0 .6rem">
+      <span class="chip" style="border-color:#2f7a4a;color:#2f7a4a">■ Equities: to grow</span>
+      <span class="chip" style="border-color:#c9922e;color:#8a5519">■ Gold: for bad times</span>
+      <span class="chip" style="border-color:#8a948c;color:#4e594f">■ Debt: stays steady</span>
     </div>
-    <div class="chart pots3 st-up" id="pots3">
-      <svg viewBox="0 0 340 330" role="img" aria-label="Three pots of savings. Each month AI decides which pot pays you.">
-        <g font-family="system-ui,sans-serif" text-anchor="middle">
-          <!-- AI -->
-          <path d="M170 60 L60 108 M170 60 L170 108 M170 60 L280 108" stroke="#a0b291" stroke-width="2" stroke-dasharray="4 4"/>
-          <circle cx="170" cy="34" r="26" fill="#153c25"/><circle cx="170" cy="34" r="32" fill="none" stroke="#a0b291" stroke-width="2" stroke-dasharray="3 5" class="spin"/>
-          <text x="170" y="40" font-size="17" font-weight="800" fill="#f7f3ea">AI</text>
-          <text x="248" y="28" font-size="11.5" fill="#4e594f" text-anchor="start">checks the</text><text x="248" y="42" font-size="11.5" fill="#4e594f" text-anchor="start">market monthly</text>
-          <!-- pots -->
-          <g id="pot-eq" class="pot"><rect class="jar" x="20" y="108" width="80" height="104" rx="14" fill="#fff"/><rect x="26" y="150" width="68" height="56" rx="9" fill="#2f7a4a" class="lvl"/>
-            <path d="M32 140l12-10 9 6 14-14" stroke="#2f7a4a" stroke-width="3" fill="none" stroke-linecap="round"/><text x="60" y="232" font-size="14" font-weight="800" fill="#153c25">Equities</text><text x="60" y="248" font-size="11" fill="#4e594f">to grow</text>
-            <text x="60" y="184" font-size="11" font-weight="700" fill="#fff" class="rest">resting</text></g>
-          <g id="pot-gold" class="pot"><rect class="jar" x="130" y="108" width="80" height="104" rx="14" fill="#fff"/><rect x="136" y="158" width="68" height="48" rx="9" fill="#d9a441" class="lvl"/>
-            <path d="M150 140h40l-6-12h-28z" fill="#d9a441"/><text x="170" y="232" font-size="14" font-weight="800" fill="#153c25">Gold</text><text x="170" y="248" font-size="11" fill="#4e594f">for bad times</text></g>
-          <g id="pot-safe" class="pot"><rect class="jar" x="240" y="108" width="80" height="104" rx="14" fill="#fff"/><rect x="246" y="166" width="68" height="40" rx="9" fill="#a0b291" class="lvl"/>
-            <path d="M280 122l12 5v8c0 7-5 11-12 13-7-2-12-6-12-13v-8z" fill="#a0b291"/><text x="280" y="232" font-size="14" font-weight="800" fill="#153c25">Debt</text><text x="280" y="248" font-size="11" fill="#4e594f">stay steady</text></g>
-          <!-- bank -->
-          <rect x="105" y="290" width="130" height="34" rx="17" fill="#153c25"/><text x="170" y="312" font-size="13.5" font-weight="800" fill="#f7f3ea">Your bank ₹</text>
-        </g>
-        <!-- flows -->
-        <g class="flow flow-eq"><path d="M60 254 Q70 290 105 304" stroke="#2f7a4a" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
-          <circle r="7" fill="#f3d39b" stroke="#2f7a4a" stroke-width="2"><animateMotion dur="1.8s" repeatCount="indefinite" path="M60 254 Q70 290 105 304"/></circle></g>
-        <g class="flow flow-gold"><path d="M170 254 L170 290" stroke="#c9922e" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
-          <circle r="7" fill="#f3d39b" stroke="#c9922e" stroke-width="2"><animateMotion dur="1.4s" repeatCount="indefinite" path="M170 254 L170 290"/></circle></g>
-        <g class="flow flow-safe"><path d="M280 254 Q270 290 235 304" stroke="#7d9470" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
-          <circle r="7" fill="#f3d39b" stroke="#7d9470" stroke-width="2"><animateMotion dur="1.8s" repeatCount="indefinite" path="M280 254 Q270 290 235 304"/></circle></g>
-        <g class="flow flow-hot"><path d="M62 104 Q112 78 164 102" stroke="#ab5637" stroke-width="3" fill="none"/><path d="M66 104 Q172 52 274 102" stroke="#ab5637" stroke-width="3" fill="none"/>
-          <circle r="6" fill="#ab5637"><animateMotion dur="1.6s" repeatCount="indefinite" path="M62 104 Q112 78 164 102"/></circle>
-          <circle r="6" fill="#ab5637"><animateMotion dur="2.2s" repeatCount="indefinite" path="M66 104 Q172 52 274 102"/></circle>
-          <rect x="18" y="66" width="104" height="18" rx="9" fill="#fff" stroke="#ab5637"/><text x="70" y="79" font-size="11" font-weight="700" fill="#ab5637" text-anchor="middle" font-family="system-ui,sans-serif">moving to safety</text></g>
+    <p class="read"><b>How to read this:</b> each bar is one month's ₹20,000. Its colour shows which pot paid it. The line on top is the market.</p>
+    <div class="chart cal" id="cal">
+      <svg viewBox="0 0 345 236" role="img" aria-label="Illustration: twelve equal monthly payments of 20,000 rupees. Equities pay while the market rises; gold and debt pay while it falls; equities pay again after it recovers.">
+        <text x="6" y="14" font-size="11" fill="#4e594f" font-family="system-ui,sans-serif">Market</text>
+        <polyline id="calLine" fill="none" stroke="#141d16" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points=""/>
+        <line x1="20" y1="116" x2="340" y2="116" stroke="#153c25" stroke-dasharray="4 4"/>
+        <text x="20" y="109" font-size="12" font-weight="700" fill="#153c25" font-family="system-ui,sans-serif">₹20,000 every month</text>
+        <g id="calBars"></g>
+        <g id="calMonths" font-size="11" fill="#4e594f" text-anchor="middle" font-family="system-ui,sans-serif"></g>
       </svg>
-      <p class="potcap" id="potCap" aria-live="polite"></p>
+      <p class="potcap" id="calCap" aria-live="polite"></p>
+      <p class="tiny" style="text-align:center;margin:0">Illustration of one year.</p>
     </div>
     <div class="potsteps">
       <div><b>Every month, our AI checks the market</b> and decides which pot pays you.</div>
@@ -1051,13 +1033,26 @@ vplay.addEventListener("click",function(){
   });
 });
 
-/* three pots: cycle market situations until the reader taps one */
-(function(){var box=$("#pots3"),cap=$("#potCap"),seg=$("#potSeg");if(!box)return;
- var T={up:"Market up: you are paid from equities, booking the gains.",down:"Market down: you are paid from gold and debt. Equities rest and recover.",hot:"Market too high: you are paid from equities, booking the gains, and some money moves from equities to gold and debt."};
- var order=["up","down","hot"],i=0,auto=true;
- function set(k){box.classList.remove("st-up","st-down","st-hot");box.classList.add("st-"+k);cap.textContent=T[k];$$("#potSeg button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-s")===k)});}
- set("up");var tm=setInterval(function(){if(!auto)return;i=(i+1)%3;set(order[i]);},4000);
- $$("#potSeg button").forEach(function(b){b.addEventListener("click",function(){auto=false;clearInterval(tm);set(b.getAttribute("data-s"));});});})();
+/* one-year calendar strip: same amount every month, source changes with the market */
+(function(){var svg=$("#cal");if(!svg)return;
+ var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  S=["e","e","e","e","g","d","g","d","g","e","e","e"],
+  Y=[78,66,52,38,52,68,80,74,62,50,42,34],
+  C={e:"#2f7a4a",g:"#d9a441",d:"#a3aca5"},
+  T=["Market rising: paid from equities.","Market rising: paid from equities.","Market rising: paid from equities.","Market high: paid from equities, booking the gains.",
+     "Market falling: paid from gold. Equities rest.","Market falling: paid from debt. Equities rest.","Market falling: paid from gold. Equities rest.","Market at the bottom: paid from debt. Equities rest.",
+     "Market recovering: still paid from gold, so equities get time.","Market recovered: paid from equities again.","Market rising: paid from equities.","Market rising: paid from equities."];
+ var bars=$("#calBars"),mon=$("#calMonths"),line=$("#calLine"),cap=$("#calCap"),h="",m="",x0=24,st=26.4,w=21;
+ for(var i=0;i<12;i++){var x=x0+i*st;h+='<rect class="bar" x="'+x.toFixed(1)+'" y="118" width="'+w+'" height="82" rx="4" fill="'+C[S[i]]+'"/>';m+='<text x="'+(x+w/2).toFixed(1)+'" y="216">'+M[i].charAt(0)+'</text>';}
+ bars.innerHTML=h;mon.innerHTML=m;var R=$$("#calBars rect");
+ function pts(n){var p=[];for(var j=0;j<=n;j++)p.push((x0+j*st+w/2).toFixed(1)+","+Y[j]);return p.join(" ");}
+ function show(n){R.forEach(function(r,j){r.classList.toggle("on",j<=n)});line.setAttribute("points",pts(n));cap.textContent=M[n]+" · "+T[n];}
+ function all(){show(11);cap.textContent="The same ₹20,000 every month. Only the pot it came from changed.";}
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){all();return;}
+ var k=-1,timer=null,running=false;
+ function tick(){k++;if(k<12){show(k);timer=setTimeout(tick,1100);}else{all();timer=setTimeout(function(){k=-1;R.forEach(function(r){r.classList.remove("on")});line.setAttribute("points","");tick();},4500);}}
+ if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!running){running=true;tick();}})},{threshold:.4}).observe(svg);}else all();
+})();
 
 /* fit quiz */
 var ans={};

@@ -49,12 +49,13 @@ sup.m{font-size:.62em;color:var(--amber);font-weight:700;margin-left:1px}
 
 /* header */
 header.top{position:sticky;top:0;z-index:40;background:rgba(247,243,234,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:3.2rem;gap:.6rem}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:.6rem}
+.brand{min-width:0}.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand img{flex:0 0 auto;width:42px!important;height:42px!important}
 .brand{display:flex;align-items:center;gap:.55rem;text-decoration:none}
 .brand img{width:2.3rem;height:2.3rem;border-radius:50%}
 .brand span{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--forest)}
 .fs{display:flex;gap:.3rem}
-.fs button{font:600 .8rem var(--sans);color:var(--forest);background:var(--card);border:1px solid var(--line);border-radius:999px;min-width:2.4rem;height:2.2rem;cursor:pointer;padding:0 .5rem}
+.fs button{font:600 14px var(--sans);color:var(--forest);background:var(--card);border:1px solid var(--line);border-radius:999px;min-width:42px;height:38px;cursor:pointer;padding:0 .5rem}
 .fs button:active{background:var(--parch-deep)}
 
 /* sections */
@@ -316,6 +317,10 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
 .bar .btn{flex:1;max-width:340px;min-height:2.9rem;padding:0 .6rem;font-size:15px;white-space:nowrap}
 .up{position:fixed;right:.9rem;bottom:calc(var(--bar-h) + .9rem);z-index:51;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--amber);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,bottom .3s}
 .up.show{opacity:1;pointer-events:auto}
+.qnav{position:fixed;left:0;right:0;top:58px;z-index:39;display:flex;gap:.35rem;justify-content:center;align-items:center;padding:.4rem .6rem;background:rgba(247,243,234,.96);border-bottom:1px solid var(--line);transform:translateY(-130%);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none}
+.qnav.show{transform:none;opacity:1;pointer-events:auto}
+.qnav a{flex:0 0 auto;min-width:30px;height:30px;border-radius:999px;display:grid;place-items:center;font:700 13px var(--sans);color:#8b948d;background:#fff;border:1px solid var(--line);text-decoration:none;padding:0 .45rem}
+.qnav a.cur{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;line-height:30px;color:var(--parch);background:var(--forest);border-color:var(--forest);font-size:14px;padding:0 .8rem}
 .up.back{width:auto;border-radius:999px;padding:0 .9rem 0 .6rem;gap:.2rem;display:flex;align-items:center;font:700 .85rem var(--sans)}
 .up.back::after{content:"Back"}
 
@@ -409,7 +414,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
 .numwrap[open]>summary .nb{transform:rotate(45deg)}
 .numwrap>summary h2{margin:0 0 .2rem}
 .numwrap>summary p{margin:0;font-size:.9rem;color:var(--muted);font-weight:400}
-[id]{scroll-margin-top:3.6rem}
+[id]{scroll-margin-top:112px}
 .btn.cta,.reveal-q .btn.cta,.final .btn.cta{background:#B7752A;border-color:#B7752A;color:#fff}
 .numwrap>summary .tapo{min-height:2.4rem;margin-top:.6rem;font-size:.9rem;padding:0 1.1rem}
 .numwrap[open]>summary .tapo{display:none}
@@ -428,6 +433,9 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     </div>
   </div>
 </header>
+<nav class="qnav" id="qnav" aria-label="Jump to a question">
+  <a href="#benefits" data-t="Benefits">1</a><a href="#safety" data-t="Is it safe?">2</a><a href="#guaranteed" data-t="Guaranteed?">3</a><a href="#expect" data-t="What to expect">4</a><a href="#how" data-t="How it works">5</a><a href="#diy" data-t="Do it myself?">6</a>
+</nav>
 
 <main id="top">
 <section class="hero" id="hero">
@@ -617,24 +625,28 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
       <span class="chip" style="border-color:#c9922e;color:#8a5519">■ Gold: for bad times</span>
       <span class="chip" style="border-color:#8a948c;color:#4e594f">■ Debt: stays steady</span>
     </div>
-    <p class="read"><b>How to read this:</b> each bar is one month's ₹20,000. Its colour shows which pot paid it. The line on top is the market.</p>
+    <p class="read"><b>How to read this:</b> each bar is one month's payment on ₹20 lakh. Its colour shows which pot paid it. The line on top is the market.</p>
     <div class="chart cal" id="cal">
-      <svg viewBox="0 0 345 236" role="img" aria-label="Illustration: twelve equal monthly payments of 20,000 rupees. Equities pay while the market rises; gold and debt pay while it falls; equities pay again after it recovers.">
+      <svg viewBox="0 0 345 250" role="img" aria-label="Illustration: twelve monthly payments of 20,000 rupees. Equities pay while the market rises; gold and debt pay while it falls; equities pay again after it recovers.">
         <text x="6" y="14" font-size="11" fill="#4e594f" font-family="system-ui,sans-serif">Market</text>
         <polyline id="calLine" fill="none" stroke="#141d16" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points=""/>
         <line x1="20" y1="116" x2="340" y2="116" stroke="#153c25" stroke-dasharray="4 4"/>
-        <text x="20" y="109" font-size="12" font-weight="700" fill="#153c25" font-family="system-ui,sans-serif">₹20,000 every month</text>
+        <text x="20" y="109" font-size="12" font-weight="700" fill="#153c25" font-family="system-ui,sans-serif">₹20,000</text>
+        <line x1="20" y1="142.6" x2="340" y2="142.6" stroke="#b23b2e" stroke-dasharray="3 4"/>
+        <line x1="20" y1="238" x2="44" y2="238" stroke="#b23b2e" stroke-width="2" stroke-dasharray="3 4"/><text x="50" y="242" font-size="11.5" font-weight="700" fill="#b23b2e" font-family="system-ui,sans-serif">Floor: never below ₹14,000</text>
+        <g id="calVals" font-size="10" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif"></g>
         <g id="calBars"></g>
         <g id="calMonths" font-size="11" fill="#4e594f" text-anchor="middle" font-family="system-ui,sans-serif"></g>
       </svg>
       <p class="potcap" id="calCap" aria-live="polite"></p>
-      <p class="tiny" style="text-align:center;margin:0">Illustration of one year.</p>
+      <p class="tiny" style="text-align:center;margin:0">A typical later year (from year 2 onwards). Illustration on ₹20 lakh.</p>
     </div>
     <div class="potsteps">
       <div><b>Every month, our AI checks the market</b> and decides which pot pays you.</div>
       <div><b>When equities have done well,</b> your payment comes from equities, so you book the gains.</div>
       <div><b>When equities fall,</b> your payment comes from gold and debt funds instead. Your equities are left alone to recover.</div>
       <div><b>When the market looks too costly,</b> some money moves to safety. When it is cheap, more goes into equities.</div>
+      <div><b>Which fund is sold is decided by AI,</b> after weighing many things together: where the market is heading, how costly or cheap it is, how much of your savings each fund holds, how much each fund has gained, and the tax impact on you.</div>
       <div><b>Nothing moves without your OTP.</b> You approve every step on your own phone.</div>
     </div>
     <div class="card" id="bothfall" style="margin-top:1rem;border-left:5px solid var(--amber)">
@@ -1075,20 +1087,31 @@ vplay.addEventListener("click",function(){
   S=["e","e","e","e","g","d","g","d","g","e","e","e"],
   Y=[78,66,52,38,52,68,80,74,62,50,42,34],
   C={e:"#2f7a4a",g:"#d9a441",d:"#a3aca5"},
-  T=["Market rising: paid from equities.","Market rising: paid from equities.","Market rising: paid from equities.","Market high: paid from equities, booking the gains.",
-     "Market falling: paid from gold. Equities rest.","Market falling: paid from debt. Equities rest.","Market falling: paid from gold. Equities rest.","Market at the bottom: paid from debt. Equities rest.",
-     "Market recovering: still paid from gold, so equities get time.","Market recovered: paid from equities again.","Market rising: paid from equities.","Market rising: paid from equities."];
+  V=[20,20,20,20,20,20,17,16,20,23,22,20],
+  T=["Market rising: ₹20,000 from equities.","Market rising: ₹20,000 from equities.","Market rising: ₹20,000 from equities.","Market high: ₹20,000 from equities, booking the gains.",
+     "Market falling: ₹20,000 from gold. Equities rest.","Market falling: ₹20,000 from debt. Equities rest.","Market at the bottom: paid from gold. The payment dipped to about ₹17,000.","Market at the bottom: paid from debt. The payment dipped to about ₹16,000.",
+     "Market recovering: ₹20,000 from gold, so equities get time.","Market recovered: from equities, plus part of what was held back. About ₹23,000.","Market rising: from equities, plus the rest of what was held back. About ₹22,000.","Market rising: ₹20,000 from equities."];
  var bars=$("#calBars"),mon=$("#calMonths"),line=$("#calLine"),cap=$("#calCap"),h="",m="",x0=24,st=26.4,w=21;
- for(var i=0;i<12;i++){var x=x0+i*st;h+='<rect class="bar" x="'+x.toFixed(1)+'" y="118" width="'+w+'" height="82" rx="4" fill="'+C[S[i]]+'"/>';m+='<text x="'+(x+w/2).toFixed(1)+'" y="216">'+M[i].charAt(0)+'</text>';}
- bars.innerHTML=h;mon.innerHTML=m;var R=$$("#calBars rect");
+ var vh="";for(var i=0;i<12;i++){var x=x0+i*st,hh=V[i]/20*82;h+='<rect class="bar" x="'+x.toFixed(1)+'" y="'+(200-hh).toFixed(1)+'" width="'+w+'" height="'+hh.toFixed(1)+'" rx="4" fill="'+C[S[i]]+'"/>';m+='<text x="'+(x+w/2).toFixed(1)+'" y="216">'+M[i].charAt(0)+'</text>';
+  if(V[i]!==20)vh+='<text class="bar" x="'+(x+w/2).toFixed(1)+'" y="'+(200-hh-4).toFixed(1)+'" fill="'+(V[i]<20?'#b23b2e':'#153c25')+'">'+V[i]+'k</text>';}
+ bars.innerHTML=h;mon.innerHTML=m;$("#calVals").innerHTML=vh;var R=$$("#calBars rect"),RV=$$("#calVals text"),VI=[];V.forEach(function(v,j){if(v!==20)VI.push(j)});
  function pts(n){var p=[];for(var j=0;j<=n;j++)p.push((x0+j*st+w/2).toFixed(1)+","+Y[j]);return p.join(" ");}
- function show(n){R.forEach(function(r,j){r.classList.toggle("on",j<=n)});line.setAttribute("points",pts(n));cap.textContent=M[n]+" · "+T[n];}
- function all(){show(11);cap.textContent="The same ₹20,000 every month. Only the pot it came from changed.";}
+ function show(n){R.forEach(function(r,j){r.classList.toggle("on",j<=n)});RV.forEach(function(t,k){t.classList.toggle("on",VI[k]<=n)});line.setAttribute("points",pts(n));cap.textContent=M[n]+" · "+T[n];}
+ function all(){show(11);cap.textContent="Most months: ₹20,000. In the 2 worst months it dipped, never below ₹14,000, and the shortfall was paid back after the recovery.";}
  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){all();return;}
  var k=-1,timer=null,running=false;
- function tick(){k++;if(k<12){show(k);timer=setTimeout(tick,1100);}else{all();timer=setTimeout(function(){k=-1;R.forEach(function(r){r.classList.remove("on")});line.setAttribute("points","");tick();},4500);}}
+ function tick(){k++;if(k<12){show(k);timer=setTimeout(tick,1100);}else{all();timer=setTimeout(function(){k=-1;R.forEach(function(r){r.classList.remove("on")});RV.forEach(function(t){t.classList.remove("on")});line.setAttribute("points","");tick();},4500);}}
  if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!running){running=true;tick();}})},{threshold:.4}).observe(svg);}else all();
 })();
+
+/* question pills: shown only between Question 1 and Question 6 */
+(function(){var nav=$("#qnav");if(!nav)return;var P=$$("#qnav a"),ids=P.map(function(a){return a.getAttribute("href").slice(1)}),end=$("#quiz");
+ function upd(){var top=$("header.top").offsetHeight+nav.offsetHeight+20,first=document.getElementById(ids[0]),cur=-1;
+  if(!first||!end)return;var y0=first.getBoundingClientRect().top,y1=end.getBoundingClientRect().top;
+  var on=y0<=top&&y1>top+40;nav.classList.toggle("show",on);if(!on)return;
+  ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=top)cur=i;});
+  P.forEach(function(a,i){var c=i===cur;a.classList.toggle("cur",c);a.textContent=c?(i+1)+" · "+a.getAttribute("data-t"):String(i+1);});}
+ window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();})();
 
 /* fit quiz */
 var ans={};
@@ -1177,7 +1200,7 @@ function onScroll(){var y=window.scrollY,past=y>hero.offsetTop+hero.offsetHeight
   var show=past&&!finVis;bar.classList.toggle("show",show);up.classList.toggle("show",ret!=null);measureBar();}
 window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);onScroll();
 var ret=null,retIn=false;
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===up)return;var h=a.getAttribute("href");if(h.length<2||h==="#top")return;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===up||a.closest('.qnav'))return;var h=a.getAttribute("href");if(h.length<2||h==="#top")return;
   retIn=!!a.closest("details.numwrap");ret=Math.max(0,a.getBoundingClientRect().top+window.scrollY-window.innerHeight/3);up.classList.add("back","show");},true);
 up.addEventListener("click",function(){if(ret==null)return;var y=ret;ret=null;up.classList.remove("show");var nd=document.getElementById("numbers");if(nd&&nd.open&&!retIn)nd.open=false;window.scrollTo({top:y,behavior:"smooth"});});
 })();

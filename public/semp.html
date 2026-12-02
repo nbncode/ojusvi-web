@@ -434,7 +434,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
   </div>
 </header>
 <nav class="qnav" id="qnav" aria-label="Jump to a question">
-  <a href="#benefits" data-t="Benefits">1</a><a href="#safety" data-t="Is it safe?">2</a><a href="#guaranteed" data-t="Guaranteed?">3</a><a href="#expect" data-t="What to expect">4</a><a href="#how" data-t="How it works">5</a><a href="#diy" data-t="Do it myself?">6</a>
+  <a href="#benefits" data-t="Benefits">1</a><a href="#safety" data-t="Is it safe?">2</a><a href="#guaranteed" data-t="Guaranteed?">3</a><a href="#expect" data-t="What to expect">4</a><a href="#how" data-t="How it works">5</a><a href="#diy" data-t="Do it myself?">6</a><a href="#process" data-t="How to start">7</a>
 </nav>
 
 <main id="top">
@@ -734,7 +734,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <div class="logos"><span>IndiGo</span><span>RITES</span><span>Asian Paints</span><span>Albert David</span><span>Zoho</span><span>UIDAI</span><span>Atlassian</span><span>Amara Raja</span><span>BCG</span><span>ITC</span><span>Oberoi</span><span>Tata Power</span><span>Qualcomm</span><span>Tata Steel</span><span>NBCC</span><span>Maruti</span><span>Airtel</span></div>
   </div>
 </section>
-<div class="chapter" id="process"><div class="wrap"><div class="eyebrow">Part 4</div><h2 id="how-start">How to start</h2><p>Six simple steps. We stay on the phone with you at every step.</p></div></div>
+<div class="chapter" id="process"><div class="wrap"><div class="eyebrow">Question 7</div><h2 id="how-do-i-start">"How do I start?"</h2><p>Six simple steps. We stay on the phone with you at every step.</p></div></div>
 <section class="rv" id="steps">
   <div class="wrap">
     <div class="tl">
@@ -1105,7 +1105,7 @@ vplay.addEventListener("click",function(){
 })();
 
 /* question pills: shown only between Question 1 and Question 6 */
-(function(){var nav=$("#qnav");if(!nav)return;var P=$$("#qnav a"),ids=P.map(function(a){return a.getAttribute("href").slice(1)}),end=$("#quiz");
+(function(){var nav=$("#qnav");if(!nav)return;var P=$$("#qnav a"),ids=P.map(function(a){return a.getAttribute("href").slice(1)}),end=$("#faq");
  function upd(){var top=$("header.top").offsetHeight+nav.offsetHeight+20,first=document.getElementById(ids[0]),cur=-1;
   if(!first||!end)return;var y0=first.getBoundingClientRect().top,y1=end.getBoundingClientRect().top;
   var on=y0<=top&&y1>top+40;nav.classList.toggle("show",on);if(!on)return;

@@ -98,7 +98,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:2rem;margin:.4rem 
 /* W1 inflation */
 .bars{display:flex;align-items:flex-end;gap:.8rem;height:11rem;padding:.5rem 0 0;border-bottom:2px solid var(--line)}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.bars .b i{display:block;width:100%;border-radius:8px 8px 0 0;background:linear-gradient(var(--terra),var(--amber));transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bars .b i{display:block;width:100%;border-radius:8px 8px 0 0;background:linear-gradient(#d08a63,var(--amber) 70%,#93472c);transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .bars .b b{font-size:.9rem;color:var(--forest);margin-bottom:.25rem;opacity:0;transition:opacity .4s .9s}
 .in .bars .b i{transform:scaleY(1)}
 .in .bars .b b{opacity:1}
@@ -108,7 +108,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:2rem;margin:.4rem 
 .trade{display:grid;gap:.7rem}
 .trade .t{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.9rem}
 .trade .ic{flex:0 0 2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--parch-deep)}
-.trade .ic svg{width:1.5rem;height:1.5rem}
+.trade .ic svg{width:1.5rem;height:1.5rem;stroke-linecap:round;stroke-linejoin:round}
 .trade h3{font-size:1.15rem;margin:0 0 .2rem}
 .trade p{margin:0;font-size:.9rem}
 .x{color:var(--bad);font-weight:700}
@@ -123,7 +123,8 @@ input[type=range]{width:100%;accent-color:var(--amber);height:2rem;margin:.4rem 
 .video{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--forest-deep);aspect-ratio:16/9;margin:1rem 0}
 .video video{width:100%;height:100%;object-fit:cover;background:var(--forest-deep)}
 .video .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;background:linear-gradient(rgba(12,43,25,.25),rgba(12,43,25,.65));border:0;color:#fff;font:600 .95rem var(--sans);cursor:pointer;width:100%}
-.video .play i{width:4.2rem;height:4.2rem;border-radius:50%;background:var(--amber);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(171,86,55,.6);animation:pulse 2s infinite}
+.video .play i svg{margin-left:4px}
+.video .play i{width:4.2rem;height:4.2rem;border-radius:50%;background:var(--amber);display:grid;place-items:center;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 0 0 rgba(171,86,55,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 18px rgba(171,86,55,0)}100%{box-shadow:0 0 0 0 rgba(171,86,55,0)}}
 
 /* quiz */
@@ -204,11 +205,13 @@ input[type=range]{width:100%;accent-color:var(--amber);height:2rem;margin:.4rem 
 .ai .row.three{grid-template-columns:repeat(auto-fit,minmax(5.4rem,1fr))}
 .ai .n{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem .4rem;font-size:.8rem;line-height:1.3}
 .ai .n b{display:block;color:var(--forest);font-size:.88rem}
-.ai .core{justify-self:center;width:6.2rem;height:6.2rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a6b45,var(--forest-deep));color:#fff;display:grid;place-items:center;font:700 1.4rem var(--serif);position:relative}
-.ai .core::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px dashed var(--amber);animation:spin 12s linear infinite}
+.ai .core{justify-self:center;width:6.2rem;height:6.2rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a6b45,var(--forest-deep));color:#fff;display:grid;place-items:center;font:700 1.4rem var(--serif);position:relative;animation:glow 2.8s ease-out infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(21,60,37,.35)}70%{box-shadow:0 0 0 16px rgba(21,60,37,0)}100%{box-shadow:0 0 0 0 rgba(21,60,37,0)}}
+.ai .core::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px dashed rgba(171,86,55,.7);background:radial-gradient(circle at 50% 0,var(--amber) 0 4px,transparent 4.5px) no-repeat;animation:spin 9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ai .arrow{height:1.4rem;position:relative}
-.ai .arrow::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--sage)}
+.ai .arrow::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:4px;width:2px;background:repeating-linear-gradient(to bottom,var(--sage) 0 4px,transparent 4px 8px);background-size:2px 8px;animation:flowdown .7s linear infinite}
+@keyframes flowdown{to{background-position:0 8px}}
 .ai .arrow::after{content:"";position:absolute;left:calc(50% - 5px);bottom:-2px;border:6px solid transparent;border-top-color:var(--sage);border-bottom:0}
 .otp{display:flex;align-items:center;gap:.7rem;justify-content:center;background:var(--forest);color:var(--parch);border-radius:12px;padding:.7rem;font-weight:600}
 .which{background:#f3f8f1;border-left:4px solid var(--forest);padding:.8rem;border-radius:0 12px 12px 0;margin-top:1rem;font-size:.92rem}
@@ -222,7 +225,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:2rem;margin:.4rem 
 
 /* gauge */
 .gauge{position:relative;max-width:320px;margin:.6rem auto 0}
-.needle{transform-origin:160px 160px;transform:rotate(-80deg);transition:transform 1.8s cubic-bezier(.3,1.4,.5,1)}
+.needle{transform-box:view-box;transform-origin:160px 160px;transform:rotate(-80deg);transition:transform 1.8s cubic-bezier(.3,1.4,.5,1)}
 .in .needle{animation:sweep 5s ease-in-out .3s infinite alternate}
 @keyframes sweep{0%{transform:rotate(-70deg)}50%{transform:rotate(10deg)}100%{transform:rotate(68deg)}}
 .pe{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem;margin:1rem 0}
@@ -311,6 +314,31 @@ details p{margin:0 0 .9rem;font-size:.92rem}
 .disc li{margin:.4rem 0}
 footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc(var(--bar-h) + 1.5rem);border-top:1px solid var(--line)}
 
+.wai{width:1.2em;height:1.2em;flex:0 0 auto}
+.chip .sw{display:inline-block;width:.75em;height:.75em;border-radius:3px;margin-right:.4em;vertical-align:-.06em}
+/* money-flow storyboard */
+.mf .ln{fill:none;stroke-width:2.5;stroke-linecap:round}
+.mf .ln.ins{stroke:#8a948c;stroke-dasharray:4 5}
+.mf .ln.mon{stroke:#2f7a4a}
+.mf .ln.pay{stroke:#ab5637;stroke-dasharray:6 4}
+.mf .n,.mf .ln,.mf .lb{transition:opacity .4s}
+.mf .n .bx{transition:stroke .3s,stroke-width .3s}
+.mf.play .n:not(.hot),.mf.play .ln:not(.hot),.mf.play .lb:not(.hot){opacity:.28}
+.mf .n.hot .bx{stroke:#ab5637;stroke-width:3.2}
+.mf #mfOtp{opacity:0;transition:opacity .3s}
+.mf #mfOtp.on{opacity:1}
+/* pots */
+.cal .liq{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.cal .pot{transition:opacity .4s}
+.cal .pot .jar{fill:#fff;stroke:#ddd7cd;stroke-width:2;transition:stroke .3s,stroke-width .3s}
+.cal.run .pot:not(.act){opacity:.55}
+.cal .pot.act .jar{stroke:#153c25;stroke-width:3.2}
+.cal #calRest{opacity:0;transition:opacity .4s}
+.cal #calRest.on{opacity:1}
+/* payout */
+.pay .pb{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.pay .pb.on{opacity:1;transform:none}
+.pay .seg{justify-content:center;margin:.4rem 0 0}
 /* sticky bar + up */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(247,243,234,.97);border-top:1px solid var(--line);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center;transform:translateY(110%);transition:transform .3s}
 .bar.show{transform:none}
@@ -384,7 +412,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
 .rules{display:grid;gap:.7rem}
 .rule{display:flex;gap:.9rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.9rem}
 .rule .ic{flex:0 0 2.6rem;height:2.6rem;border-radius:50%;background:#e5f4e4;display:grid;place-items:center}
-.rule .ic svg{width:1.4rem;height:1.4rem}
+.rule .ic svg{width:1.4rem;height:1.4rem;stroke-linecap:round;stroke-linejoin:round}
 .rule h3{font-size:1.15rem;margin:0 0 .15rem}
 .rule p{margin:0;font-size:.93rem}
 .pots svg{width:100%;height:auto}
@@ -465,9 +493,9 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <div class="eyebrow">Does this sound familiar?</div>
     <h2 id="worries-nobody-says-out-loud">The worries nobody says out loud</h2>
     <div class="fears">
-      <div class="fear"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fbe9cc"/><circle cx="32" cy="27" r="12" fill="#e9c9a4"/><path d="M14 56c3-11 11-15 18-15s15 4 18 15" fill="#ab5637"/><circle cx="27.5" cy="26" r="1.4" fill="#3a2a1d"/><circle cx="36.5" cy="26" r="1.4" fill="#3a2a1d"/><path d="M27 34q5-3 10 0" stroke="#3a2a1d" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 22c2-9 22-9 24 0" stroke="#e6e2da" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div><h3 id="i-dont-want-ask-my">"I don't want to ask my children for money."</h3><p>You raised them. You don't want to become a burden on them now.</p></div></div>
-      <div class="fear"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e5f4e4"/><circle cx="32" cy="27" r="12" fill="#e9c9a4"/><path d="M14 56c3-11 11-15 18-15s15 4 18 15" fill="#153c25"/><circle cx="27.5" cy="26" r="1.4" fill="#3a2a1d"/><circle cx="36.5" cy="26" r="1.4" fill="#3a2a1d"/><path d="M27 34q5-3 10 0" stroke="#3a2a1d" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 22c2-9 22-9 24 0" stroke="#e6e2da" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div><h3 id="what-will-happen-my-wife">"What will happen to my wife after me?"</h3><p>You want her to keep receiving money every month, without depending on anyone.</p></div></div>
-      <div class="fear"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#f9ece7"/><circle cx="32" cy="27" r="12" fill="#e9c9a4"/><path d="M14 56c3-11 11-15 18-15s15 4 18 15" fill="#ab5637"/><circle cx="27.5" cy="26" r="1.4" fill="#3a2a1d"/><circle cx="36.5" cy="26" r="1.4" fill="#3a2a1d"/><path d="M27 33h10" stroke="#3a2a1d" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 22c2-9 22-9 24 0" stroke="#e6e2da" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div><h3 id="everything-costs-so-much-more">"Everything costs so much more now."</h3><p>Medicines, doctors, help at home. Prices keep rising, but your savings don't grow on their own.</p></div></div>
+      <div class="fear"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fc1"><circle cx="32" cy="32" r="31"/></clipPath><linearGradient id="fk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bd6a48"/><stop offset="1" stop-color="#8f4529"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#fbe9cc"/><g clip-path="url(#fc1)"><path d="M8 66c1.5-12 10-18.5 24-18.5S54.5 54 56 66z" fill="url(#fk1)"/><path d="M27 47.6l5 5.4 5-5.4" fill="none" stroke="#7a3a22" stroke-width="1.4" stroke-linejoin="round"/><path d="M27.6 40.5h8.8v6.6a4.4 4.4 0 0 1-8.8 0z" fill="#d6a07a"/><ellipse cx="21.3" cy="30.5" rx="2.2" ry="3.1" fill="#dba77f"/><ellipse cx="42.7" cy="30.5" rx="2.2" ry="3.1" fill="#dba77f"/><ellipse cx="32" cy="29.5" rx="10.8" ry="12.6" fill="#e8bb95"/><path d="M21.2 30c-1.6-8.5 3.4-14.6 10.8-14.6s12.4 6.1 10.8 14.6c-.7-3.6-2-5.8-3.6-6.6-1.6 1-4.4 1.5-7.2 1.5s-5.6-.5-7.2-1.5c-1.6.8-2.9 3-3.6 6.6z" fill="#efede8"/><path d="M24.6 23.9l4.2-1.2M39.4 23.9l-4.2-1.2" stroke="#9a9790" stroke-width="1.3" stroke-linecap="round"/><g fill="none" stroke="#3a2a1d" stroke-width="1.1"><rect x="23.8" y="26" width="6.6" height="5.2" rx="2.4"/><rect x="33.6" y="26" width="6.6" height="5.2" rx="2.4"/><path d="M30.4 28.2q1.6-1 3.2 0"/></g><circle cx="27.1" cy="29.2" r="1.1" fill="#3a2a1d"/><circle cx="36.9" cy="29.2" r="1.1" fill="#3a2a1d"/><path d="M26.8 35.6c2-1.6 3.6-1.4 5.2-.4 1.6-1 3.2-1.2 5.2.4-1.6.7-3.4.6-5.2-.2-1.8.8-3.6.9-5.2.2z" fill="#efede8"/><path d="M29.4 38.6q2.6-1.3 5.2 0" stroke="#7a4a33" stroke-width="1.2" fill="none" stroke-linecap="round"/></g><circle cx="32" cy="32" r="31" fill="none" stroke="rgba(171,86,55,.18)"/></svg><div><h3 id="i-dont-want-ask-my">"I don't want to ask my children for money."</h3><p>You raised them. You don't want to become a burden on them now.</p></div></div>
+      <div class="fear"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="fc2"><circle cx="32" cy="32" r="31"/></clipPath></defs><circle cx="32" cy="32" r="31" fill="#e5f4e4"/><g clip-path="url(#fc2)"><path d="M28 66c1-10 7.5-16 14-16s13 6 14 16z" fill="#4e594f"/><ellipse cx="42" cy="34" rx="8.4" ry="9.8" fill="#dcab84"/><path d="M33.6 34.5c-1.4-7 2.6-11.6 8.4-11.6s9.8 4.6 8.4 11.6c-.6-3-1.6-4.6-2.8-5.2-1.3.8-3.4 1.2-5.6 1.2s-4.3-.4-5.6-1.2c-1.2.6-2.2 2.2-2.8 5.2z" fill="#efede8"/><circle cx="39.2" cy="34" r=".95" fill="#3a2a1d"/><circle cx="44.8" cy="34" r=".95" fill="#3a2a1d"/><path d="M39.4 38.6q2.6-1.1 5.2 0" stroke="#7a4a33" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M5 66c1.5-11 8.5-17.5 17.5-17.5S38.5 55 40 66z" fill="#153c25"/><path d="M12.5 53c4 6 8 9 15 10" stroke="#d9a441" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M19 44.5h7v4.5a3.5 3.5 0 0 1-7 0z" fill="#d6a07a"/><ellipse cx="22.5" cy="35.5" rx="8.8" ry="10.2" fill="#e8bb95"/><path d="M13.6 37c-1.6-9 3.4-13.8 8.9-13.8s10.5 4.8 8.9 13.8c-.4-4.6-1.4-7.2-3.2-8.6-2.4 1.8-6.6 2.4-11.4 1.6-1.6 1.6-2.8 4.2-3.2 7z" fill="#c9c6bf"/><circle cx="22.5" cy="22.6" r="3.6" fill="#c9c6bf"/><circle cx="22.5" cy="30.6" r="1.05" fill="#b23b2e"/><path d="M18.4 34.6l2.3-.5M26.6 34.6l-2.3-.5" stroke="#8a6a55" stroke-width="1" stroke-linecap="round"/><circle cx="19.6" cy="36.4" r=".95" fill="#3a2a1d"/><circle cx="25.4" cy="36.4" r=".95" fill="#3a2a1d"/><path d="M20 41.4q2.5-1.2 5 0" stroke="#7a4a33" stroke-width="1.1" fill="none" stroke-linecap="round"/></g><circle cx="32" cy="32" r="31" fill="none" stroke="rgba(21,60,37,.15)"/></svg><div><h3 id="what-will-happen-my-wife">"What will happen to my wife after me?"</h3><p>You want her to keep receiving money every month, without depending on anyone.</p></div></div>
+      <div class="fear"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#f9ece7"/><circle cx="32" cy="32" r="31" fill="none" stroke="rgba(171,86,55,.18)"/><g transform="rotate(-14 30 36)"><path d="M14 27.5a3 3 0 0 1 3-3h17.5l8.5 9.5-8.5 9.5H17a3 3 0 0 1-3-3z" fill="#fff" stroke="#ab5637" stroke-width="2" stroke-linejoin="round"/><circle cx="35.6" cy="34" r="1.9" fill="none" stroke="#ab5637" stroke-width="1.6"/><path d="M19.5 29h8.6M19.5 32.4h8.6M22.2 29c4.4 0 4.4 6.8 0 6.8h-2.4l6.4 5" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M40 21.5l7.5-7.5M41.4 14h6.1v6.1" fill="none" stroke="#b23b2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(35 45 46)"><rect x="38" y="42.5" width="14" height="7" rx="3.5" fill="#fff" stroke="#153c25" stroke-width="1.6"/><path d="M45 42.5h3.5a3.5 3.5 0 0 1 0 7H45z" fill="#d9a441" stroke="#153c25" stroke-width="1.6" stroke-linejoin="round"/></g></svg><div><h3 id="everything-costs-so-much-more">"Everything costs so much more now."</h3><p>Medicines, doctors, help at home. Prices keep rising, but your savings don't grow on their own.</p></div></div>
     </div>
     <p style="margin-top:1rem">If you have felt any of these, you are not alone. <b>We built SEMP for exactly this.</b></p>
   </div>
@@ -486,8 +514,11 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <p class="creds">Chartered Accountant · Harvard Business School, Senior Executive Leadership Programme · former CFO of Sequoia-backed companies · former Finance Controller, ITC · SEBI-registered Research Analyst</p>
     <div class="video" id="vbox">
       <video id="vid" playsinline controls preload="none" poster="https://vz-d7abc62a-882.b-cdn.net/017b9ee7-47c0-4c27-9b3e-688c33275638/thumbnail.jpg"></video>
-      <button class="play" id="vplay" type="button" aria-label="Play the 60-second SEMP video"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i>Watch: SEMP explained in 60 seconds</button>
+      <button class="play" id="vplay" type="button" aria-label="Play the 60-second SEMP video"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 6.2v11.6c0 .8.9 1.3 1.6.8l9-5.8c.6-.4.6-1.2 0-1.6l-9-5.8c-.7-.5-1.6 0-1.6.8z"/></svg></i>Watch: SEMP explained in 60 seconds</button>
     </div>
+
+    <h3 style="margin-top:1.2rem" id="clients-include-senior-people-from">Our clients include senior people from</h3>
+    <div class="logos"><span>IndiGo</span><span>RITES</span><span>Asian Paints</span><span>Albert David</span><span>Zoho</span><span>UIDAI</span><span>Atlassian</span><span>Amara Raja</span><span>BCG</span><span>ITC</span><span>Oberoi</span><span>Tata Power</span><span>Qualcomm</span><span>Tata Steel</span><span>NBCC</span><span>Maruti</span><span>Airtel</span></div>
 
   </div>
 </section>
@@ -497,12 +528,12 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <h2 id="not-just-money-freedom">Not just money. Freedom.</h2>
     <p>When a fixed amount comes in every month, you stop counting every rupee. You can say yes to the things that matter.</p>
     <div class="means">
-      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><rect x="11" y="17" width="18" height="13" rx="1.5"/><path d="M10 13h20v4H10zM20 13v17M20 13c-2-5-8-5-6-1M20 13c2-5 8-5 6-1"/></svg><p><b>Your grandchild's birthday gift,</b> without thinking twice.</p></div>
-      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><rect x="12" y="11" width="16" height="19" rx="3"/><path d="M20 16v9M15.5 20.5h9"/></svg><p><b>Medicines and doctor visits,</b> without counting.</p></div>
-      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><path d="M9 28h22M12 28l3-12h10l3 12M15 16l5-6 5 6M20 20v4"/></svg><p><b>That pilgrimage or holiday</b> you kept postponing.</p></div>
-      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><path d="M10 20l10-8 10 8M13 18v11h14V18M18 29v-6h4v6"/></svg><p><b>Help at home,</b> so you can rest.</p></div>
-      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><path d="M20 29s-9-5.5-9-11.5a5 5 0 0 1 9-3 5 5 0 0 1 9 3C29 23.5 20 29 20 29z"/></svg><p><b>Your wife's expenses,</b> taken care of every month.</p></div>
-      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><rect x="14" y="9" width="12" height="22" rx="2"/><path d="M18 27h4"/></svg><p><b>A new phone, or a treat for yourself,</b> just because.</p></div>
+      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><rect x="11.5" y="19" width="17" height="11.5" rx="1.6" fill="#f3d39b"/><rect x="9.5" y="15" width="21" height="4.5" rx="1.3" fill="#fff"/><path d="M20 15v15.5"/><path d="M20 15c-1.2-3.8-6.6-4.8-6.6-1.8 0 1.6 3 1.8 6.6 1.8zM20 15c1.2-3.8 6.6-4.8 6.6-1.8 0 1.6-3 1.8-6.6 1.8z" fill="#fff"/></svg><p><b>Your grandchild's birthday gift,</b> without thinking twice.</p></div>
+      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><path d="M16.5 14.5v-2a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2"/><rect x="10" y="14.5" width="20" height="15" rx="3" fill="#fff"/><path d="M20 18.5v7M16.5 22h7" stroke="#ab5637" stroke-width="2.4"/></svg><p><b>Medicines and doctor visits,</b> without counting.</p></div>
+      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><path d="M20 10.5V6.3l4 1.3-4 1.4"/><path d="M14 23.5c0-5.6 2.6-9.8 6-13 3.4 3.2 6 7.4 6 13z" fill="#f3d39b"/><path d="M12 30.5v-7h16v7" fill="#fff"/><path d="M18.4 30.5v-3a1.6 1.6 0 0 1 3.2 0v3"/><path d="M9.5 30.5h21"/></svg><p><b>That pilgrimage or holiday</b> you kept postponing.</p></div>
+      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><path d="M12.5 18.5v11h15v-11" fill="#fff"/><path d="M9.5 20l10.5-8.5L30.5 20"/><path d="M25.5 15.2v-3h2.4v5"/><path d="M17.8 29.5v-5.2h4.4v5.2" fill="#f3d39b"/></svg><p><b>Help at home,</b> so you can rest.</p></div>
+      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><path d="M20 29.5s-9.5-5.6-9.5-11.8a5.2 5.2 0 0 1 9.5-2.9 5.2 5.2 0 0 1 9.5 2.9c0 6.2-9.5 11.8-9.5 11.8z" fill="#f3d39b"/><path d="M14.6 18.2a2.6 2.6 0 0 1 2.4-2.4" stroke="#fff" stroke-width="1.6"/></svg><p><b>Your wife's expenses,</b> taken care of every month.</p></div>
+      <div class="mean"><svg viewBox="0 0 40 40" fill="none" stroke="#153c25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbe9cc" stroke="none"/><rect x="13" y="9" width="12.5" height="22" rx="2.4" fill="#fff"/><path d="M17.5 27.2h3.5"/><path d="M29 10.5v4M27 12.5h4M30.5 19.5v2.6M29.2 20.8h2.6" stroke="#ab5637" stroke-width="1.6"/></svg><p><b>A new phone, or a treat for yourself,</b> just because.</p></div>
     </div>
   </div>
 </section>
@@ -531,10 +562,10 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
       <div class="row"><div><label>Even in a crash like Covid, never below</label><div class="amt">₹14,000 <span style="font-size:.9rem;font-weight:500;color:#cfdacb">(0.7%)</span></div></div></div>
     </div>
     <div class="rules">
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><h3 id="20-000-every-month-like">₹20,000 every month, like a salary</h3><p>Your money is invested in mutual funds chosen by the SEMP AI system. About 1% reaches your bank every month, <b>after all fees and expenses</b>. The full amount comes for the first 12 months.</p></div></div>
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M4 18h16M7 14l3-3 3 2 4-5"/></svg></div><div><h3 id="protected-bad-times">Protected in bad times</h3><p>In a crash like Covid, your payment may go down for a while, but on ₹20 lakh it is built never to go below <b>₹14,000 (0.7%)</b>. What is held back is paid back when the market recovers.</p></div></div>
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M7 4h10v16l-5-3-5 3z"/><path d="M10 9h4"/></svg></div><div><h3 id="much-less-tax-than-fd">Much less tax than an FD</h3><p>FD interest is fully taxed as your income. With SEMP, taxation is beneficial. Tax is only on the profit part, at 12.5%, and the first ₹1.25 lakh of such profit each year is tax-free. In our tests, tax came to about 6% of the payment.<sup class="m">1</sup></p><p class="small" style="margin-top:.4rem">On ₹20 lakh, in the 30% tax bracket: an FD at 7% leaves about <b>₹8,000</b> a month in hand. SEMP leaves about <b>₹18,800</b>.<sup class="m">1</sup></p></div></div>
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><div><h3 id="money-way">Your money, your way</h3><p>Take out any amount on any day, for a medical emergency, a family need or anything else, no questions asked. It reaches your bank in 3 working days. Add more whenever you like, or take less than 1% in any month you don't need it all. No lock-in, no exit load.</p></div></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M9.2 14.8l2 2 3.8-3.8"/></svg></div><div><h3 id="20-000-every-month-like">₹20,000 every month, like a salary</h3><p>Your money is invested in mutual funds chosen by the SEMP AI system. About 1% reaches your bank every month, <b>after all fees and expenses</b>. The full amount comes for the first 12 months.</p></div></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M12 3l7 2.8v5.4c0 4.6-3 8-7 9.8-4-1.8-7-5.2-7-9.8V5.8z"/><path d="M9 12.2l2.2 2.2 4-4"/></svg></div><div><h3 id="protected-bad-times">Protected in bad times</h3><p>In a crash like Covid, your payment may go down for a while, but on ₹20 lakh it is built never to go below <b>₹14,000 (0.7%)</b>. What is held back is paid back when the market recovers.</p></div></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9.5 14.5l5-5"/><circle cx="9.9" cy="9.9" r=".9" fill="#153c25"/><circle cx="14.1" cy="14.1" r=".9" fill="#153c25"/></svg></div><div><h3 id="much-less-tax-than-fd">Much less tax than an FD</h3><p>FD interest is fully taxed as your income. With SEMP, taxation is beneficial. Tax is only on the profit part, at 12.5%, and the first ₹1.25 lakh of such profit each year is tax-free. In our tests, tax came to about 6% of the payment.<sup class="m">1</sup></p><p class="small" style="margin-top:.4rem">On ₹20 lakh, in the 30% tax bracket: an FD at 7% leaves about <b>₹8,000</b> a month in hand. SEMP leaves about <b>₹18,800</b>.<sup class="m">1</sup></p></div></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M5.5 7.5l10-3.3 1.1 3.3"/><rect x="3.5" y="7.5" width="17" height="12" rx="2.2"/><path d="M20.5 11.5h-4a2 2 0 0 0 0 4h4"/><circle cx="16.6" cy="13.5" r=".6" fill="#153c25"/></svg></div><div><h3 id="money-way">Your money, your way</h3><p>Take out any amount on any day, for a medical emergency, a family need or anything else, no questions asked. It reaches your bank in 3 working days. Add more whenever you like, or take less than 1% in any month you don't need it all. No lock-in, no exit load.</p></div></div>
       <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M14 15c3 0 6 1.5 6 5"/></svg></div><div><h3 id="goes-family">It goes to your family</h3><p>After you, your nominee or your spouse can continue receiving the monthly amount. They can also withdraw the full amount whenever they want.</p></div></div>
     </div>
     <p style="margin-top:1rem"><a class="btn cta block" href="#vsfd">Read more: how SEMP compares with an FD or a pension plan →</a></p>
@@ -546,23 +577,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <div class="eyebrow">Where your money goes</div>
     <h2 id="money-never-comes-us-stays">Your money never comes to us. It stays in your name.</h2>
     <div class="card flow">
-      <svg viewBox="0 0 320 300" role="img" aria-label="Money flows from your bank through BSE to the fund house, held in your name; payouts go from the fund house straight back to your bank">
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a0b291"/></marker></defs>
-        <circle r="6" fill="#f3d39b" stroke="#ab5637" stroke-width="2"><animateMotion dur="3.2s" repeatCount="indefinite" path="M140 54 V244"/></circle>
-        <circle r="5" fill="#ab5637"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M70 188 C20 188 20 32 68 32"/></circle>
-        <g font-family="system-ui,sans-serif" font-size="15" font-weight="700" text-anchor="middle">
-          <rect x="70" y="10" width="140" height="44" rx="12" fill="#153c25"/><text x="140" y="37" fill="#f7f3ea">Your bank</text>
-          <rect x="70" y="88" width="140" height="44" rx="12" fill="#fff" stroke="#153c25" stroke-width="2"/><text x="140" y="115" fill="#153c25">BSE</text>
-          <rect x="70" y="166" width="140" height="44" rx="12" fill="#fff" stroke="#153c25" stroke-width="2"/><text x="140" y="186" fill="#153c25">Fund house</text><text x="140" y="203" fill="#4e594f" font-size="11" font-weight="500">(AMC)</text>
-          <rect x="70" y="244" width="140" height="44" rx="12" fill="#ab5637"/><text x="140" y="271" fill="#fff" font-size="13">Units in your name</text>
-          <rect x="226" y="88" width="88" height="44" rx="10" fill="#f0e9dc" stroke="#ddd7cd" stroke-dasharray="3 3"/><text x="270" y="106" fill="#4e594f" font-size="12">AlphaSqr</text><text x="270" y="121" fill="#4e594f" font-size="10" font-weight="500">instructions only</text>
-        </g>
-        <path d="M140 54V86M140 132V164M140 210V242" stroke="#a0b291" stroke-width="2.5" marker-end="url(#ah)" fill="none"/>
-        <path id="ret" d="M70 188 C20 188 20 32 68 32" stroke="#ab5637" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/>
-        <text x="8" y="112" font-size="12" fill="#ab5637" font-weight="700" transform="rotate(-90 14 112)">Payouts</text>
-        <path d="M226 110H212" stroke="#ddd7cd" stroke-width="2" stroke-dasharray="3 3"/>
-        
-      </svg>
+      <svg class="mf" id="mf" viewBox="0 0 340 420" role="img" aria-label="Step by step: AlphaSqr sends you a link, you approve with an OTP, your bank pays BSE, BSE passes it to the fund house, units are held in your name, and every month the fund house pays your bank directly. AlphaSqr never holds your money."><defs><marker id="mfa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.5 1.5L7.5 5 1.5 8.5" fill="none" stroke="#2f7a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="mfi" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.5 1.5L7.5 5 1.5 8.5" fill="none" stroke="#8a948c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="mfp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.5 1.5L7.5 5 1.5 8.5" fill="none" stroke="#ab5637" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><filter id="mfs" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0c2b19" flood-opacity=".13"/></filter></defs><g font-family="system-ui,sans-serif" text-anchor="middle"><path id="mfP0" class="ln ins" d="M210 39H176" marker-end="url(#mfi)"/><path id="mfP1" class="ln ins" d="M140 64V106" marker-end="url(#mfi)"/><path id="mfP2" class="ln mon" d="M95 154V190" marker-end="url(#mfa)"/><path id="mfP3" class="ln mon" d="M95 238V274" marker-end="url(#mfa)"/><path id="mfP4" class="ln mon" d="M95 322V358" marker-end="url(#mfa)"/><path id="mfP5" class="ln pay" d="M170 300C238 300 238 132 174 132" marker-end="url(#mfp)"/><text class="lb" id="mfL0" x="193" y="31" font-size="10" font-weight="600" fill="#6b746c">link</text><text class="lb" id="mfL1" x="180" y="90" font-size="10" font-weight="600" fill="#6b746c">you approve</text><text class="lb" id="mfL5" x="250" y="216" font-size="11" font-weight="700" fill="#ab5637" transform="rotate(-90 250 216)">Monthly payout</text><g class="n" id="mfA"><rect class="bx" x="210" y="14" width="120" height="50" rx="12" fill="#f0e9dc" stroke="#b9b1a3" stroke-width="2" stroke-dasharray="4 3"/><text x="270.0" y="37.0" fill="#4e594f" font-size="15" font-weight="700">AlphaSqr</text><text x="270.0" y="52.0" fill="#4e594f" font-size="10.5" font-weight="500">sends instructions</text></g><g filter="url(#mfs)"><g class="n" id="mfU"><rect class="bx" x="20" y="14" width="150" height="50" rx="12" fill="#153c25" stroke="#153c25" stroke-width="2"/><text x="95.0" y="37.0" fill="#fff" font-size="15" font-weight="700">You</text><text x="95.0" y="52.0" fill="#cfdacb" font-size="10.5" font-weight="500">approve with OTP</text></g><g class="n" id="mfB"><rect class="bx" x="20" y="110" width="150" height="44" rx="12" fill="#fff" stroke="#153c25" stroke-width="2"/><text x="95.0" y="137.0" fill="#153c25" font-size="15" font-weight="700">Your bank</text></g><g class="n" id="mfS"><rect class="bx" x="20" y="194" width="150" height="44" rx="12" fill="#fff" stroke="#153c25" stroke-width="2"/><text x="95.0" y="214.0" fill="#153c25" font-size="15" font-weight="700">BSE</text><text x="95.0" y="229.0" fill="#4e594f" font-size="10.5" font-weight="500">India's stock exchange</text></g><g class="n" id="mfF"><rect class="bx" x="20" y="278" width="150" height="44" rx="12" fill="#fff" stroke="#153c25" stroke-width="2"/><text x="95.0" y="298.0" fill="#153c25" font-size="15" font-weight="700">Fund house</text><text x="95.0" y="313.0" fill="#4e594f" font-size="10.5" font-weight="500">(AMC)</text></g><g class="n" id="mfN"><rect class="bx" x="20" y="362" width="150" height="50" rx="12" fill="#ab5637" stroke="#ab5637" stroke-width="2"/><text x="95.0" y="385.0" fill="#fff" font-size="15" font-weight="700">Units in your name</text><text x="95.0" y="400.0" fill="#f7e3d8" font-size="10.5" font-weight="500">statement by email &amp; SMS</text></g></g><g id="mfOtp"><circle cx="166" cy="16" r="12" fill="#2f7a4a" stroke="#fff" stroke-width="2"/><path d="M160.5 16.2l3.6 3.6 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="n" id="mfX"><circle class="bx" cx="292" cy="108" r="17" fill="#fbebeb" stroke="#b23b2e" stroke-width="2"/><text x="292" y="114" font-size="17" font-weight="800" fill="#b23b2e">₹</text><path d="M280 96l24 24" stroke="#b23b2e" stroke-width="2.6" stroke-linecap="round"/><text x="292" y="142" font-size="10.5" font-weight="700" fill="#b23b2e">Never holds</text><text x="292" y="155" font-size="10.5" font-weight="700" fill="#b23b2e">your money</text><path d="M292 66V88" stroke="#c9c1b3" stroke-width="1.5" stroke-dasharray="2 3"/></g><g id="mfEnv" opacity="0"><rect x="-9" y="-6.5" width="18" height="13" rx="2" fill="#fff" stroke="#4e594f" stroke-width="1.6"/><path d="M-8 -5l8 6 8-6" fill="none" stroke="#4e594f" stroke-width="1.6" stroke-linejoin="round"/></g><g id="mfCoin" opacity="0"><circle r="7.5" fill="#f3d39b" stroke="#ab5637" stroke-width="1.6"/><text y="3.3" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8a4329">₹</text></g></g></svg><p class="potcap" id="mfCap" aria-live="polite"></p>
       <p class="small" style="margin:.4rem 0 0">Your money goes from your bank, through <b>BSE</b> (India's stock exchange), straight to the <b>mutual fund company</b>. The units are in your name. When you are paid, the money comes from the mutual fund company straight to your bank.</p>
       <p class="small" style="margin:.4rem 0 0"><b>AlphaSqr only sends instructions. We never hold your money.</b></p>
     </div>
@@ -580,7 +595,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
       <li><b>Nothing happens without you.</b> You click the links, you approve with an OTP. No one can move your money except you.</li>
       <li><b>If AlphaSqr ever closed down,</b> your money would stay with the mutual fund company, in your name, untouched. You could take it out directly or through any other app.</li>
     </ul>
-    <div class="ask"><p>Still worried about something?</p><a class="btn wa" data-wa="Hi, I read about SEMP and have a question about the safety of my money." href="#">💬 Ask us on WhatsApp</a></div>
+    <div class="ask"><p>Still worried about something?</p><a class="btn wa" data-wa="Hi, I read about SEMP and have a question about the safety of my money." href="#"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.3-.4.8-.4 1 0l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.4.2.4.7 0 1-.6.6-1.5 1-2.4.7-2.4-.8-4.3-2.7-5.1-5.1-.3-.9.1-1.8.7-2.4z" fill="currentColor" stroke="none"/></svg>Ask us on WhatsApp</a></div>
   </div>
 </section>
 <div class="chapter" id="guaranteed"><div class="wrap"><div class="eyebrow">Question 3</div><h2 id="guaranteed-2">"Is it guaranteed?"</h2><p>We would rather be honest with you than make big promises.</p></div></div>
@@ -597,8 +612,8 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
 <section class="rv">
   <div class="wrap">
     <div class="rules">
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><h3 id="every-month">Every month</h3><p>About 1% of your money, which is around 12% a year. The full amount comes for the first 12 months.</p></div></div>
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M4 18h16M7 14l3-3 3 2 4-5"/></svg></div><div><h3 id="bad-year">In a bad year</h3><p>The payment may dip, but it is built never to go below 0.70% a month. On ₹20 lakh, that means never below ₹14,000 a month.</p><p style="margin-top:.4rem">In our tests, this happened in fewer than 2 months out of 12, and mostly in very bad periods like Covid.<sup class="m">1</sup> Whatever is held back is paid back to you once the market recovers.</p></div></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M9.2 14.8l2 2 3.8-3.8"/></svg></div><div><h3 id="every-month">Every month</h3><p>About 1% of your money, which is around 12% a year. The full amount comes for the first 12 months.</p></div></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M3.5 4.5l5.5 6.5 3.5-2.5 5.5 6"/><path d="M14.5 14.5h3.5V11"/><path d="M3.5 19.5h17" stroke-dasharray="2.2 2.4"/></svg></div><div><h3 id="bad-year">In a bad year</h3><p>The payment may dip, but it is built never to go below 0.70% a month. On ₹20 lakh, that means never below ₹14,000 a month.</p><p style="margin-top:.4rem">In our tests, this happened in fewer than 2 months out of 12, and mostly in very bad periods like Covid.<sup class="m">1</sup> Whatever is held back is paid back to you once the market recovers.</p></div></div>
       <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></div><div><h3 id="over-long-term">Over the long term</h3><p>In our tests on real market data from 2007 to 2026, SEMP earned about <b>14% a year (XIRR)</b>.<sup class="m">1</sup> Of that, about 12% was paid out to you, and about 2% stayed invested as a cushion for bad times.</p></div></div>
     </div>
     <div class="honest" style="margin-top:1rem"><p><b>Please remember:</b> this is what happened in the past, not a promise. Some years will be better and some worse. That is exactly why the 2% cushion exists.</p></div>
@@ -621,23 +636,13 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <h2 id="savings-are-kept-three-pots">Your savings are kept in three pots</h2>
     <p class="small muted">Equities means investing in companies, through equity mutual funds.</p>
     <div class="chips" style="margin:.4rem 0 .6rem">
-      <span class="chip" style="border-color:#2f7a4a;color:#2f7a4a">■ Equities: to grow</span>
-      <span class="chip" style="border-color:#c9922e;color:#8a5519">■ Gold: for bad times</span>
-      <span class="chip" style="border-color:#8a948c;color:#4e594f">■ Debt: stays steady</span>
+      <span class="chip" style="border-color:#2f7a4a;color:#2f7a4a"><i class="sw" style="background:#2f7a4a"></i>Equities: to grow</span>
+      <span class="chip" style="border-color:#c9922e;color:#8a5519"><i class="sw" style="background:#d9a441"></i>Gold: for bad times</span>
+      <span class="chip" style="border-color:#8a948c;color:#4e594f"><i class="sw" style="background:#a3aca5"></i>Debt: stays steady</span>
     </div>
-    <p class="read"><b>How to read this:</b> each bar is one month's payment on ₹20 lakh. Its colour shows which pot paid it. The line on top is the market.</p>
+    <p class="read"><b>How to read this:</b> the line on top is the market. Each month, one pot pays you. Watch how the equities pot is left to rest when the market falls. The bars at the bottom are your payments on ₹20 lakh, coloured by the pot that paid.</p>
     <div class="chart cal" id="cal">
-      <svg viewBox="0 0 345 250" role="img" aria-label="Illustration: twelve monthly payments of 20,000 rupees. Equities pay while the market rises; gold and debt pay while it falls; equities pay again after it recovers.">
-        <text x="6" y="14" font-size="11" fill="#4e594f" font-family="system-ui,sans-serif">Market</text>
-        <polyline id="calLine" fill="none" stroke="#141d16" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points=""/>
-        <line x1="20" y1="116" x2="340" y2="116" stroke="#153c25" stroke-dasharray="4 4"/>
-        <text x="20" y="109" font-size="12" font-weight="700" fill="#153c25" font-family="system-ui,sans-serif">₹20,000</text>
-        <line x1="20" y1="142.6" x2="340" y2="142.6" stroke="#b23b2e" stroke-dasharray="3 4"/>
-        <line x1="20" y1="238" x2="44" y2="238" stroke="#b23b2e" stroke-width="2" stroke-dasharray="3 4"/><text x="50" y="242" font-size="11.5" font-weight="700" fill="#b23b2e" font-family="system-ui,sans-serif">Floor: never below ₹14,000</text>
-        <g id="calVals" font-size="10" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif"></g>
-        <g id="calBars"></g>
-        <g id="calMonths" font-size="11" fill="#4e594f" text-anchor="middle" font-family="system-ui,sans-serif"></g>
-      </svg>
+      <svg viewBox="0 0 345 300" role="img" aria-label="Illustration: twelve monthly payments of 20,000 rupees. Equities pay while the market rises; gold and debt pay while it falls, so equities rest and are not sold low; equities pay again after it recovers." font-family="system-ui,sans-serif"><defs><linearGradient id="calG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4a" stop-opacity=".22"/><stop offset="1" stop-color="#2f7a4a" stop-opacity="0"/></linearGradient><clipPath id="cj0"><path d="M32 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath><clipPath id="cj1"><path d="M142 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath><clipPath id="cj2"><path d="M252 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath></defs><text x="6" y="11" font-size="11" fill="#4e594f">Market</text><polygon id="calArea" fill="url(#calG)" points=""/><polyline id="calLine" fill="none" stroke="#141d16" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points=""/><circle id="calDot" r="4" fill="#141d16" stroke="#fff" stroke-width="2" opacity="0"/><g class="pot" id="pot0"><path class="jar" d="M32 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj0)"><rect class="liq" id="liq0" x="22" y="92" width="80" height="76" fill="#2f7a4a" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="36" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="62" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7a4a">Equities</text></g><g class="pot" id="pot1"><path class="jar" d="M142 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj1)"><rect class="liq" id="liq1" x="132" y="92" width="80" height="76" fill="#d9a441" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="146" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="172" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5519">Gold</text></g><g class="pot" id="pot2"><path class="jar" d="M252 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj2)"><rect class="liq" id="liq2" x="242" y="92" width="80" height="76" fill="#a3aca5" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="256" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="282" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#4e594f">Debt</text></g><g id="calRest"><rect x="13" y="105" width="98" height="21" rx="10.5" fill="#fff" stroke="#153c25" stroke-width="1.2"/><text x="62" y="119.5" text-anchor="middle" font-size="10" font-weight="700" fill="#153c25">Resting, not sold</text></g><line x1="20" y1="199" x2="36" y2="199" stroke="#153c25" stroke-width="2"/><text x="41" y="203" font-size="10.5" font-weight="700" fill="#153c25">₹20,000</text><line x1="120" y1="199" x2="136" y2="199" stroke="#b23b2e" stroke-width="2" stroke-dasharray="3 3"/><text x="141" y="203" font-size="10.5" font-weight="700" fill="#b23b2e">Floor: never below ₹14,000</text><line x1="20" y1="246" x2="340" y2="246" stroke="#153c25" stroke-dasharray="4 4" opacity=".7"/><line x1="20" y1="255.6" x2="340" y2="255.6" stroke="#b23b2e" stroke-dasharray="3 4"/><g id="calBars"></g><g id="calVals" font-size="10" font-weight="700" text-anchor="middle"></g><g id="calMonths" font-size="11" fill="#4e594f" text-anchor="middle"></g><g id="calCoin" opacity="0" text-anchor="middle"><circle r="7.5" fill="#f3d39b" stroke="#ab5637" stroke-width="1.6"/><text y="3.3" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8a4329">₹</text></g></svg>
       <p class="potcap" id="calCap" aria-live="polite"></p>
       <p class="tiny" style="text-align:center;margin:0">A typical later year (from year 2 onwards). Illustration on ₹20 lakh.</p>
     </div>
@@ -690,53 +695,10 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <a class="btn cta block" href="#years">See what would have happened in other years →</a>
   </div>
 </section>
-<section class="rv" id="quiz">
-  <div class="wrap">
-    <div class="eyebrow">Answer 4 quick questions</div>
-    <h2 id="semp-right">Is SEMP right for you?</h2>
-    <p class="small">Tap Yes or No. You will see the answer at the end.</p>
-    <div class="card" id="fit">
-      <div class="q" data-q="1"><p>1. Do you have savings or FDs you want a monthly amount from?</p><div class="yn"><button type="button" data-v="y">Yes</button><button type="button" data-v="n">No</button></div></div>
-      <div class="q" data-q="2"><p>2. Will you need all of this money within the next 2 years?</p><div class="yn"><button type="button" data-v="y">Yes</button><button type="button" data-v="n">No</button></div></div>
-      <div class="q" data-q="3"><p>3. Are you okay if the value of your savings goes up and down a little, as long as your monthly amount stays steady?</p><div class="yn"><button type="button" data-v="y">Yes</button><button type="button" data-v="n">No</button></div></div>
-      <div class="q" data-q="4"><p>4. Would a fixed amount in your bank every month help you?</p><div class="yn"><button type="button" data-v="y">Yes</button><button type="button" data-v="n">No</button></div></div>
-      <div class="result" id="fitRes"></div>
-    </div>
-  </div>
-</section>
-<section class="rv" id="whoweare">
-  <div class="wrap">
-    <div class="eyebrow">Who are we?</div>
-    <h2 id="ojusvi-alphasqr-who-does-what">Ojusvi and AlphaSqr: who does what</h2>
-    <p>Two companies work together to bring you SEMP. Here is exactly what each one does.</p>
-    <div class="roles">
-      <div class="role">
-        <h3 id="ojusvi">Ojusvi</h3>
-        <p class="sub">Ojusvi Goodhealth Private Limited</p>
-        <p>A social venture for the health, money and happiness of senior citizens.</p>
-        <p>Ojusvi runs the Golden Years sessions and this page. It helps you understand your options. We also have a free app for elderly citizens' physical and mental wellbeing.</p>
-        <p><b>Ojusvi does not take or handle your money.</b></p>
-      </div>
-      <div class="role a">
-        <h3 id="alphasqr">AlphaSqr</h3>
-        <p class="sub">The brand name of GoPlug Enterprises Private Limited</p>
-        <p>A mutual fund distributor registered with AMFI (ARN-348380).</p>
-        <p><b>AlphaSqr runs SEMP.</b> It places your mutual fund investments and monthly payments, only on your instructions and with your OTP.</p>
-      </div>
-      <div class="role z">
-        <h3 id="zfunds">ZFunds</h3>
-        <p class="sub">ZFunds Distribution Private Limited, ARN-163501</p>
-        <p>Our technology partner. It provides the app and the BSE links you use to invest and track your money.</p>
-      </div>
-    </div>
-    <p class="small">Ankit R Himatsingka is the Founder &amp; CEO of Ojusvi Goodhealth P Ltd and GoPlug Enterprises P Ltd. AlphaSqr is a brand name of GoPlug Enterprises.</p>
-    <h3 style="margin-top:1.2rem" id="clients-include-senior-people-from">Our clients include senior people from</h3>
-    <div class="logos"><span>IndiGo</span><span>RITES</span><span>Asian Paints</span><span>Albert David</span><span>Zoho</span><span>UIDAI</span><span>Atlassian</span><span>Amara Raja</span><span>BCG</span><span>ITC</span><span>Oberoi</span><span>Tata Power</span><span>Qualcomm</span><span>Tata Steel</span><span>NBCC</span><span>Maruti</span><span>Airtel</span></div>
-  </div>
-</section>
 <div class="chapter" id="process"><div class="wrap"><div class="eyebrow">Question 7</div><h2 id="how-do-i-start">"How do I start?"</h2><p>Six simple steps. We stay on the phone with you at every step.</p></div></div>
 <section class="rv" id="steps">
   <div class="wrap">
+    <div class="honest"><p><b>Is SEMP right for you?</b> SEMP suits savings you will not need all of in the next 2–3 years. For money you need sooner, an FD or a liquid fund is better.</p></div>
     <div class="tl">
       <div class="st" data-n="1"><h3 id="15-minute-phone-call">A 15-minute phone call</h3><p>We understand how much you need each month, and show you the numbers for your savings.</p></div>
       <div class="st" data-n="2"><h3 id="kyc">KYC</h3><p>A one-time identity check using your Aadhaar. About 10 minutes. If you have invested in mutual funds before, this is already done.</p></div>
@@ -780,7 +742,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <details id="faq-tax"><summary>How much tax will I pay?</summary><p>Only on the profit part of each payment. In our tests, the tax came to about 6% of the payment.<sup class="m">1</sup> <a href="#tax">Try the tax calculator.</a></p></details>
     <details id="faq-exit"><summary>Is there a charge for taking money out?</summary><p>No. None of the funds we use have an exit charge (exit load).</p></details>
     <details id="faq-children"><summary>Can my children see the account?</summary><p>Yes, if you want. You can share the app login or the statements with them.</p></details>
-    <div class="ask"><p>Have a question that's not here?</p><a class="btn wa" data-wa="Hi, I read about SEMP and have a question." href="#">💬 Ask on WhatsApp</a></div>
+    <div class="ask"><p>Have a question that's not here?</p><a class="btn wa" data-wa="Hi, I read about SEMP and have a question." href="#"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.3-.4.8-.4 1 0l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.4.2.4.7 0 1-.6.6-1.5 1-2.4.7-2.4-.8-4.3-2.7-5.1-5.1-.3-.9.1-1.8.7-2.4z" fill="currentColor" stroke="none"/></svg>Ask on WhatsApp</a></div>
   </div>
 </section>
 <details class="numwrap" id="numbers">
@@ -808,8 +770,8 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <h2 id="every-option-asks-give-something">Every option asks you to give something up</h2>
     <div class="trade">
       <div class="t"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3 id="fd-scss-annuity">FD, SCSS, annuity</h3><p>Safe and steady. But after tax <span class="x">very little is left</span>, and often your money is <span class="x">locked in</span>.</p></div></div>
-      <div class="t"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="1.8"><path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/></svg></div><div><h3 id="equity-funds">Equity funds</h3><p>Can grow well. But the value <span class="x">jumps up and down</span>, so it is risky to depend on it for monthly expenses.</p></div></div>
-      <div class="t"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="1.8"><path d="M12 3v14"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg></div><div><h3 id="taking-money-out-equities-when">Taking money out of equities when needed</h3><p>If you have to sell when the market has fallen, your <span class="x">savings shrink fast</span> and may never recover.</p></div></div>
+      <div class="t"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="1.8"><path d="M3 14l3.5-5 3.5 8 4-11 3 7 3-3"/><path d="M3 20.5h18" opacity=".35"/></svg></div><div><h3 id="equity-funds">Equity funds</h3><p>Can grow well. But the value <span class="x">jumps up and down</span>, so it is risky to depend on it for monthly expenses.</p></div></div>
+      <div class="t"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="1.8"><path d="M3 5l5.5 6.5 3.5-3 8 9"/><path d="M14 17.5h6v-6"/><path d="M3 21h18" opacity=".35"/></svg></div><div><h3 id="taking-money-out-equities-when">Taking money out of equities when needed</h3><p>If you have to sell when the market has fallen, your <span class="x">savings shrink fast</span> and may never recover.</p></div></div>
     </div>
   </div>
 </section>
@@ -855,19 +817,8 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
   <div class="wrap">
     <div class="eyebrow">What you get each month</div>
     <h2 id="how-monthly-payment-works">How your monthly payment works</h2>
-    <p class="read"><b>How to read this:</b> each bar is one month's payment on ₹20 lakh. The line on top is ₹20,000. The dotted line is the lowest it can go.</p>
-    <div class="chart">
-      <svg viewBox="0 0 320 190" role="img" aria-label="Illustration of monthly payouts: full in year one, dipping to the floor in a crash, then catching up">
-        <text x="10" y="16" font-size="13" fill="#ab5637" font-weight="700">— ₹20,000</text>
-        <text x="120" y="16" font-size="13" fill="#b23b2e" font-weight="700">- - Floor ₹14,000</text>
-        <g id="payBars"></g>
-        <line x1="10" y1="85" x2="315" y2="85" stroke="#ab5637" stroke-width="1.5"/>
-        <line x1="10" y1="107" x2="315" y2="107" stroke="#b23b2e" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <line x1="10" y1="160" x2="315" y2="160" stroke="#ddd7cd"/>
-        <text x="12" y="180" font-size="12.5" fill="#4e594f">Months 1–12</text><text x="150" y="180" font-size="12.5" fill="#ab5637">Crash</text><text x="234" y="180" font-size="12.5" fill="#ab5637">Recovery</text>
-      </svg>
-      <p class="tiny" style="margin:.3rem 0 0">Illustration on ₹20 lakh.</p>
-    </div>
+    <p class="read"><b>How to read this:</b> each bar is one month's payment on ₹20 lakh. <b style="color:#8a5519">Striped gold</b> is what was held back in a crash. <b style="color:#8a5519">Solid gold</b> is that same money being paid back later.</p>
+    <div class="chart pay" id="payChart"><svg viewBox="0 0 340 212" role="img" aria-label="Illustration of monthly payouts: the full 20,000 rupees in year one; in a crash the payment dips, never below 14,000, and the difference is held back; in the recovery the held-back money is paid back on top of 20,000." font-family="system-ui,sans-serif"><defs><pattern id="hb" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fdf3dc"/><rect width="1.8" height="4" fill="#d9a441"/></pattern></defs><path d="M13.0 30V25H128.2V30" fill="none" stroke="#153c25" stroke-width="1.4"/><text x="70.6" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#153c25">Year 1: full amount</text><path d="M131.2 30V25H187.2V30" fill="none" stroke="#ab5637" stroke-width="1.4"/><text x="159.2" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#ab5637">Crash</text><path d="M190.2 30V25H246.3V30" fill="none" stroke="#8a5519" stroke-width="1.4"/><text x="218.3" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5519">Recovery</text><g id="pyBars"></g><line x1="10" y1="102" x2="268" y2="102" stroke="#153c25" stroke-width="1.6"/><line x1="10" y1="128.4" x2="268" y2="128.4" stroke="#b23b2e" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="10" y1="190" x2="268" y2="190" stroke="#ddd7cd"/><text x="274" y="106" font-size="11.5" font-weight="700" fill="#153c25">₹20,000</text><text x="274" y="128" font-size="11" font-weight="700" fill="#b23b2e">Floor</text><text x="274" y="141" font-size="11.5" font-weight="700" fill="#b23b2e">₹14,000</text><text x="12" y="205" font-size="10.5" fill="#4e594f">Month 1</text><text x="268" y="205" font-size="10.5" fill="#4e594f" text-anchor="end">Month 26</text></svg><p class="potcap" id="payCap" aria-live="polite"></p><div class="legend" style="justify-content:center"><span style="--c:#153c25">Full payment</span><span style="--c:#ab5637">Lower payment</span><span style="--c:repeating-linear-gradient(45deg,#d9a441 0 1.5px,#fdf3dc 1.5px 3.5px)">Held back</span><span style="--c:#d9a441">Paid back</span></div><div class="seg"><button type="button" id="payReplay">↻ Play again</button></div><p class="tiny" style="margin:.3rem 0 0;text-align:center">Illustration on ₹20 lakh.</p></div>
     <div class="steps4">
       <div><p><b>First 12 months:</b> you get the full ₹20,000 every month. The first payment comes the month after you invest.</p></div>
       <div><p><b>After that:</b> about 1% of your savings every month. You can always ask for less.</p></div>
@@ -927,8 +878,9 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
         <text x="22" y="178" font-size="13" fill="#2f7a4a" font-weight="700">Cheap</text>
         <text x="146" y="2" font-size="13" fill="#4e594f" font-weight="700">Fair</text>
         <text x="228" y="178" font-size="13" fill="#ab5637" font-weight="700">Overheated</text>
-        <g class="needle"><line x1="160" y1="160" x2="160" y2="52" stroke="#141d16" stroke-width="4" stroke-linecap="round"/></g>
-        <circle cx="160" cy="160" r="9" fill="#141d16"/>
+        <path d="M57.0 160.0L49.0 160.0M57.6 132.6L52.8 131.3M68.2 107.0L63.9 104.5M87.2 87.2L81.5 81.5M107.0 68.2L104.5 63.9M132.6 57.6L131.3 52.8M160.0 57.0L160.0 49.0M187.4 57.6L188.7 52.8M213.0 68.2L215.5 63.9M232.8 87.2L238.5 81.5M251.8 107.0L256.1 104.5M262.4 132.6L267.2 131.3M263.0 160.0L271.0 160.0" stroke="#b9b2a5" stroke-width="2" stroke-linecap="round"/>
+        <g class="needle"><path d="M160 48 L165 158 Q160 166 155 158 Z" fill="#141d16"/></g>
+        <circle cx="160" cy="160" r="11" fill="#141d16"/><circle cx="160" cy="160" r="4" fill="#f3d39b"/>
       </svg>
     </div>
     <p><b>You cannot tell from one number if the market is expensive.</b> For example, Nifty at 24,000 was expensive in June 2024. But the same 24,000 can be cheap in November 2026, because companies are earning more by then.</p>
@@ -980,7 +932,35 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <div class="legend" style="margin-top:.4rem"><span style="--c:var(--forest)">Paid to you</span><span style="--c:var(--sage)">Still invested</span></div>
     <p class="small" style="margin-top:.6rem">Across all start months since 2007, SEMP ended up ahead of both the Nifty and an FD <b>94 times out of 100</b>.<sup class="m">1</sup></p>
     <p class="tiny">Every option pays out the same amount SEMP paid that month: ₹20,000 normally, ₹14,000–₹20,000 in deep falls. Figures up to September 2026, in ₹ lakh.</p>
-    <div class="ask"><p>Want to see this for your amount?</p><a class="btn wa" data-wa="Hi, I read about SEMP. Can you show me what it would look like for my amount?" href="#">💬 Ask on WhatsApp</a></div>
+    <div class="ask"><p>Want to see this for your amount?</p><a class="btn wa" data-wa="Hi, I read about SEMP. Can you show me what it would look like for my amount?" href="#"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.3-.4.8-.4 1 0l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.4.2.4.7 0 1-.6.6-1.5 1-2.4.7-2.4-.8-4.3-2.7-5.1-5.1-.3-.9.1-1.8.7-2.4z" fill="currentColor" stroke="none"/></svg>Ask on WhatsApp</a></div>
+  </div>
+</section>
+<section class="alt rv" id="whoweare">
+  <div class="wrap">
+    <div class="eyebrow">Who are we?</div>
+    <h2 id="ojusvi-alphasqr-who-does-what">Ojusvi and AlphaSqr: who does what</h2>
+    <p>Two companies work together to bring you SEMP. Here is exactly what each one does.</p>
+    <div class="roles">
+      <div class="role">
+        <h3 id="ojusvi">Ojusvi</h3>
+        <p class="sub">Ojusvi Goodhealth Private Limited</p>
+        <p>A social venture for the health, money and happiness of senior citizens.</p>
+        <p>Ojusvi runs the Golden Years sessions and this page. It helps you understand your options. We also have a free app for elderly citizens' physical and mental wellbeing.</p>
+        <p><b>Ojusvi does not take or handle your money.</b></p>
+      </div>
+      <div class="role a">
+        <h3 id="alphasqr">AlphaSqr</h3>
+        <p class="sub">The brand name of GoPlug Enterprises Private Limited</p>
+        <p>A mutual fund distributor registered with AMFI (ARN-348380).</p>
+        <p><b>AlphaSqr runs SEMP.</b> It places your mutual fund investments and monthly payments, only on your instructions and with your OTP.</p>
+      </div>
+      <div class="role z">
+        <h3 id="zfunds">ZFunds</h3>
+        <p class="sub">ZFunds Distribution Private Limited, ARN-163501</p>
+        <p>Our technology partner. It provides the app and the BSE links you use to invest and track your money.</p>
+      </div>
+    </div>
+    <p class="small">Ankit R Himatsingka is the Founder &amp; CEO of Ojusvi Goodhealth P Ltd and GoPlug Enterprises P Ltd. AlphaSqr is a brand name of GoPlug Enterprises.</p>
   </div>
 </section>
 </details>
@@ -990,7 +970,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
     <p>A 15-minute call. We will understand what you need each month, and show you what SEMP would look like for you. If it is not right for you, we will tell you honestly.</p>
     <a class="btn cta block" href="https://ojusvi.app/start">Start now →</a>
     <p style="margin:1rem 0 .5rem">or</p>
-    <a class="btn ghost block" data-wa="Hello, I read the SEMP online page. I would like to have a 15 min call." href="#">💬 Talk to us on WhatsApp · +91 99589 05337</a>
+    <a class="btn ghost block" data-wa="Hello, I read the SEMP online page. I would like to have a 15 min call." href="#"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.3-.4.8-.4 1 0l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.4.2.4.7 0 1-.6.6-1.5 1-2.4.7-2.4-.8-4.3-2.7-5.1-5.1-.3-.9.1-1.8.7-2.4z" fill="currentColor" stroke="none"/></svg>Talk to us on WhatsApp · +91 99589 05337</a>
   </div>
 </section>
 <!-- DISCLAIMER -->
@@ -1017,7 +997,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:1rem 0 calc
 <footer><div class="wrap">Mutual fund investments are subject to market risks, read all scheme related documents carefully.<br>© Ojusvi Goodhealth Pvt Ltd · AlphaSqr (GoPlug Enterprises Pvt Ltd), ARN-348380</div></footer>
 
 <div class="bar" id="bar">
-  <a class="btn wa" data-wa="Hi, I read about SEMP and have a question." href="#">💬 Ask a question</a>
+  <a class="btn wa" data-wa="Hi, I read about SEMP and have a question." href="#"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.3-.4.8-.4 1 0l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.4.2.4.7 0 1-.6.6-1.5 1-2.4.7-2.4-.8-4.3-2.7-5.1-5.1-.3-.9.1-1.8.7-2.4z" fill="currentColor" stroke="none"/></svg>Ask a question</a>
   <a class="btn primary" href="https://ojusvi.app/start">Start →</a>
 </div>
 <button class="up" id="up" type="button" aria-label="Back to where you were"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 14l6-6 6 6"/></svg></button>
@@ -1060,7 +1040,7 @@ setTimeout(function(){document.documentElement.style.scrollBehavior="smooth";},1
 /* video: hls.js is bundled in this file and only started when Play is tapped */
 var vid=$("#vid"),vplay=$("#vplay"),SRC="https://vz-d7abc62a-882.b-cdn.net/017b9ee7-47c0-4c27-9b3e-688c33275638/playlist.m3u8",hls=null,lab=vplay.innerHTML;
 function vErr(){if(hls){try{hls.destroy()}catch(e){}hls=null;}vid.removeAttribute("src");try{vid.load()}catch(e){}vplay.style.display="";
-  vplay.innerHTML='<i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i>The video could not load. Tap to try again.';}
+  vplay.innerHTML='<i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 6.2v11.6c0 .8.9 1.3 1.6.8l9-5.8c.6-.4.6-1.2 0-1.6l-9-5.8c-.7-.5-1.6 0-1.6.8z"/></svg></i>The video could not load. Tap to try again.';}
 function loadHls(){if(window.Hls)return true;try{var s=document.getElementById("hlslib");if(!s)return false;
   var u=URL.createObjectURL(new Blob([s.textContent],{type:"text/javascript"}));var el=document.createElement("script");el.src=u;
   return new Promise(function(res){el.onload=function(){res(!!window.Hls)};el.onerror=function(){res(false)};document.head.appendChild(el);});}catch(e){return false;}}
@@ -1081,27 +1061,57 @@ vplay.addEventListener("click",function(){
   });
 });
 
-/* one-year calendar strip: same amount every month, source changes with the market */
-(function(){var svg=$("#cal");if(!svg)return;
+/* money flow: step-by-step story */
+(function(){var svg=$("#mf");if(!svg)return;var cap=$("#mfCap"),env=$("#mfEnv"),coin=$("#mfCoin"),otp=$("#mfOtp");
+ var ST=[
+  {h:["mfA","mfX","mfP0","mfL0"],p:"mfP0",m:env,c:"1. AlphaSqr sends you a link. It only gives instructions."},
+  {h:["mfU","mfP1","mfL1"],p:"mfP1",m:env,o:1,c:"2. You check it and approve with an OTP on your own phone."},
+  {h:["mfB","mfS","mfP2"],p:"mfP2",m:coin,o:1,c:"3. Your bank pays BSE. Not AlphaSqr, not any person."},
+  {h:["mfS","mfF","mfP3"],p:"mfP3",m:coin,o:1,c:"4. BSE passes it straight to the mutual fund company."},
+  {h:["mfF","mfN","mfP4"],p:"mfP4",m:coin,o:1,c:"5. The units are put in your name. You get a statement by email and SMS."},
+  {h:["mfF","mfB","mfP5","mfL5"],p:"mfP5",m:coin,o:1,c:"6. Every month, the fund house pays your bank directly."}];
+ var END="Money only moves between your bank, BSE and the fund house. AlphaSqr never holds it.";
+ function mv(path,el,dur){var P=document.getElementById(path),L=P.getTotalLength(),t0=null;
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,q=P.getPointAtLength(e*L);
+   el.setAttribute("transform","translate("+q.x.toFixed(1)+" "+q.y.toFixed(1)+")");el.setAttribute("opacity",k<.08?k/.08:(k>.9?(1-k)/.1:1));
+   if(k<1)requestAnimationFrame(f);else el.setAttribute("opacity",0);}requestAnimationFrame(f);}
+ function hot(ids){$$(".n,.ln,.lb",svg).forEach(function(e){e.classList.toggle("hot",ids.indexOf(e.id)>-1)});}
+ function step(i){var S=ST[i];svg.classList.add("play");hot(S.h);otp.classList.toggle("on",!!S.o);cap.textContent=S.c;mv(S.p,S.m,1500);}
+ function all(){svg.classList.remove("play");hot([]);otp.classList.add("on");cap.textContent=END;}
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){all();return;}
+ var k=-1,run=false;function tick(){k++;if(k<ST.length){step(k);setTimeout(tick,2700);}else{all();k=-1;setTimeout(tick,5000);}}
+ if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=true;tick();}})},{threshold:.35}).observe(svg);}else all();
+})();
+
+/* three pots: which pot pays each month */
+(function(){var box=$("#cal");if(!box)return;
  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
   S=["e","e","e","e","g","d","g","d","g","e","e","e"],
   Y=[78,66,52,38,52,68,80,74,62,50,42,34],
-  C={e:"#2f7a4a",g:"#d9a441",d:"#a3aca5"},
-  V=[20,20,20,20,20,20,17,16,20,23,22,20],
+  C={e:"#2f7a4a",g:"#d9a441",d:"#a3aca5"},PI={e:0,g:1,d:2},PX=[62,172,282],
+  V=[20,20,20,20,20,20,17,18,20,23,22,20],
+  LV=[[.34,.45,.6,.74,.6,.45,.31,.36,.47,.58,.65,.72],[.62,.62,.62,.62,.54,.56,.48,.5,.42,.42,.42,.42],[.6,.6,.6,.6,.6,.52,.52,.45,.45,.45,.45,.45]],
   T=["Market rising: ₹20,000 from equities.","Market rising: ₹20,000 from equities.","Market rising: ₹20,000 from equities.","Market high: ₹20,000 from equities, booking the gains.",
-     "Market falling: ₹20,000 from gold. Equities rest.","Market falling: ₹20,000 from debt. Equities rest.","Market at the bottom: paid from gold. The payment dipped to about ₹17,000.","Market at the bottom: paid from debt. The payment dipped to about ₹16,000.",
+     "Market falling: ₹20,000 from gold. Equities rest.","Market falling: ₹20,000 from debt. Equities rest.","Market at the bottom: paid from gold. The payment dipped to about ₹17,000.","Market at the bottom: paid from debt. The payment dipped to about ₹18,000.",
      "Market recovering: ₹20,000 from gold, so equities get time.","Market recovered: from equities, plus part of what was held back. About ₹23,000.","Market rising: from equities, plus the rest of what was held back. About ₹22,000.","Market rising: ₹20,000 from equities."];
- var bars=$("#calBars"),mon=$("#calMonths"),line=$("#calLine"),cap=$("#calCap"),h="",m="",x0=24,st=26.4,w=21;
- var vh="";for(var i=0;i<12;i++){var x=x0+i*st,hh=V[i]/20*82;h+='<rect class="bar" x="'+x.toFixed(1)+'" y="'+(200-hh).toFixed(1)+'" width="'+w+'" height="'+hh.toFixed(1)+'" rx="4" fill="'+C[S[i]]+'"/>';m+='<text x="'+(x+w/2).toFixed(1)+'" y="216">'+M[i].charAt(0)+'</text>';
-  if(V[i]!==20)vh+='<text class="bar" x="'+(x+w/2).toFixed(1)+'" y="'+(200-hh-4).toFixed(1)+'" fill="'+(V[i]<20?'#b23b2e':'#153c25')+'">'+V[i]+'k</text>';}
+ var bars=$("#calBars"),mon=$("#calMonths"),line=$("#calLine"),area=$("#calArea"),dot=$("#calDot"),cap=$("#calCap"),coin=$("#calCoin"),rest=$("#calRest"),h="",m="",vh="",x0=24,st=26.4,w=21,base=278,sc=1.6;
+ function my(j){return 14+(Y[j]-34)/46*44;}
+ for(var i=0;i<12;i++){var x=x0+i*st,hh=V[i]*sc;h+='<rect class="bar" x="'+x.toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+w+'" height="'+hh.toFixed(1)+'" rx="4" fill="'+C[S[i]]+'"/>';m+='<text x="'+(x+w/2).toFixed(1)+'" y="294">'+M[i].charAt(0)+'</text>';
+  if(V[i]!==20)vh+='<text class="bar" x="'+(x+w/2).toFixed(1)+'" y="'+(base-hh-4).toFixed(1)+'" fill="'+(V[i]<20?'#b23b2e':'#153c25')+'">'+V[i]+'k</text>';}
  bars.innerHTML=h;mon.innerHTML=m;$("#calVals").innerHTML=vh;var R=$$("#calBars rect"),RV=$$("#calVals text"),VI=[];V.forEach(function(v,j){if(v!==20)VI.push(j)});
- function pts(n){var p=[];for(var j=0;j<=n;j++)p.push((x0+j*st+w/2).toFixed(1)+","+Y[j]);return p.join(" ");}
- function show(n){R.forEach(function(r,j){r.classList.toggle("on",j<=n)});RV.forEach(function(t,k){t.classList.toggle("on",VI[k]<=n)});line.setAttribute("points",pts(n));cap.textContent=M[n]+" · "+T[n];}
- function all(){show(11);cap.textContent="Most months: ₹20,000. In the 2 worst months it dipped, never below ₹14,000, and the shortfall was paid back after the recovery.";}
+ var pots=[0,1,2].map(function(k){return $("#pot"+k)}),liq=[0,1,2].map(function(k){return $("#liq"+k)});
+ function pts(n){var p=[];for(var j=0;j<=n;j++)p.push((x0+j*st+w/2).toFixed(1)+","+my(j).toFixed(1));return p.join(" ");}
+ function trail(n){if(n<0){line.setAttribute("points","");area.setAttribute("points","");dot.setAttribute("opacity","0");return;}var p=pts(n);line.setAttribute("points",p);area.setAttribute("points",(x0+w/2).toFixed(1)+",62 "+p+" "+(x0+n*st+w/2).toFixed(1)+",62");dot.setAttribute("cx",(x0+n*st+w/2).toFixed(1));dot.setAttribute("cy",my(n).toFixed(1));dot.setAttribute("opacity","1");}
+ function lv(n){liq.forEach(function(r,k){r.style.transform="scaleY("+LV[k][Math.max(0,n)]+")"});}
+ function bar(n){R.forEach(function(r,j){r.classList.toggle("on",j<=n)});RV.forEach(function(t,k){t.classList.toggle("on",VI[k]<=n)});}
+ function drop(n,done){var sx=PX[PI[S[n]]],sy=160,ex=x0+n*st+w/2,ey=base-V[n]*sc-6,t0=null;
+  function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/700),e=k*k*(3-2*k);coin.setAttribute("transform","translate("+(sx+(ex-sx)*e).toFixed(1)+" "+(sy+(ey-sy)*e).toFixed(1)+")");coin.setAttribute("opacity",k>.85?(1-k)/.15:1);if(k<1)requestAnimationFrame(f);else{coin.setAttribute("opacity",0);done();}}requestAnimationFrame(f);}
+ function show(n){box.classList.add("run");pots.forEach(function(p,k){p.classList.toggle("act",k===PI[S[n]])});rest.classList.toggle("on",S[n]!=="e");lv(n);trail(n);cap.textContent=M[n]+" · "+T[n];bar(n-1);drop(n,function(){bar(n)});}
+ function all(){box.classList.remove("run");pots.forEach(function(p){p.classList.remove("act")});rest.classList.remove("on");lv(11);trail(11);bar(11);cap.textContent="Most months: ₹20,000. In the 2 worst months it dipped, never below ₹14,000, and the shortfall was paid back after the recovery.";}
  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){all();return;}
- var k=-1,timer=null,running=false;
- function tick(){k++;if(k<12){show(k);timer=setTimeout(tick,1100);}else{all();timer=setTimeout(function(){k=-1;R.forEach(function(r){r.classList.remove("on")});RV.forEach(function(t){t.classList.remove("on")});line.setAttribute("points","");tick();},4500);}}
- if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!running){running=true;tick();}})},{threshold:.4}).observe(svg);}else all();
+ var k=-1,running=false;lv(0);
+ function tick(){k++;if(k<12){show(k);setTimeout(tick,1900);}else{all();setTimeout(function(){k=-1;bar(-1);trail(-1);tick();},5000);}}
+ if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!running){running=true;tick();}})},{threshold:.4}).observe(box);}else all();
 })();
 
 /* question pills: shown only between Question 1 and Question 6 */
@@ -1147,13 +1157,33 @@ function tax(){var A=Math.max(0,+$("#tAmt").value||0),sl=+$("#tSlab").value/100,
 /* reveal quiz */
 $("#rqBtn").addEventListener("click",function(){$("#rq").classList.add("open");});
 
-/* payout bars */
-(function(){var g=$("#payBars"),h="",vals=[];for(var i=0;i<12;i++)vals.push(20);
-  [18,16,14,14,14,15,16,17,18,20,23,24,23,21,20,20].forEach(function(v){vals.push(v)});
-  var base=160,sc=3.75,w=300/vals.length;
-  vals.forEach(function(v,i){var hh=v*sc,c=i<12?"#153c25":(v<20?"#ab5637":(v>20?"#ab5637":"#153c25"));
-    h+='<rect x="'+(12+i*w).toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+(w-2).toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="2" fill="'+c+'" style="transform-origin:0 '+base+'px;transform:scaleY(0);transition:transform .5s '+(i*0.04).toFixed(2)+'s"/>';});
-  g.innerHTML=h;})();
+/* payout: held back in a crash, paid back in the recovery */
+(function(){var g=$("#pyBars");if(!g)return;var cap=$("#payCap"),box=$("#payChart"),V=[],i;
+ for(i=0;i<12;i++)V.push(20);[18,16,14,14,15,17,24,25,25,25,24,23,20,20].forEach(function(v){V.push(v)});
+ var x0=12,sl=256/26,bw=7.4,base=190,sc=4.4,y20=base-20*sc,h="";
+ V.forEach(function(v,i){var x=(x0+i*sl+1).toFixed(1),r='<g class="pb">';
+  if(v<20){r+='<rect x="'+x+'" y="'+(base-v*sc).toFixed(1)+'" width="'+bw+'" height="'+(v*sc).toFixed(1)+'" rx="1.5" fill="#ab5637"/>'+
+    '<rect x="'+x+'" y="'+y20.toFixed(1)+'" width="'+bw+'" height="'+((20-v)*sc).toFixed(1)+'" fill="url(#hb)" stroke="#d9a441" stroke-width=".8"/>';}
+  else{r+='<rect x="'+x+'" y="'+y20.toFixed(1)+'" width="'+bw+'" height="'+(20*sc).toFixed(1)+'" rx="1.5" fill="#153c25"/>';
+   if(v>20)r+='<rect x="'+x+'" y="'+(base-v*sc).toFixed(1)+'" width="'+bw+'" height="'+((v-20)*sc).toFixed(1)+'" rx="1.5" fill="#d9a441"/>';}
+  h+=r+'</g>';});
+ g.innerHTML=h;var B=$$(".pb",g);
+ function k(n){return inr(n*1000)}
+ function say(n){var held=0,back=0;for(var j=0;j<=n;j++){if(V[j]<20)held+=20-V[j];if(V[j]>20)back+=V[j]-20;}var v=V[n];
+  if(n<12)return "Month "+(n+1)+": the full ₹20,000.";
+  if(v<20)return "Crash, month "+(n+1)+": you get "+k(v)+", never below ₹14,000. Held back so far: "+k(held)+".";
+  if(v>20)return "Recovery, month "+(n+1)+": "+k(v)+", which is ₹20,000 plus "+k(v-20)+" paid back. Still to come: "+k(held-back)+".";
+  return "Month "+(n+1)+": back to ₹20,000. All "+k(held)+" held back has been paid back.";}
+ var END="Everything held back in the crash (₹26,000 here) was paid back in the recovery.";
+ function upto(n){B.forEach(function(b,j){b.classList.toggle("on",j<=n)});}
+ var timer=null,n=-1;
+ function tick(){n++;if(n<V.length){upto(n);cap.textContent=say(n);timer=setTimeout(tick,n<11?160:1500);}else{cap.textContent=END;}}
+ function play(){clearTimeout(timer);n=-1;upto(-1);tick();}
+ $("#payReplay").addEventListener("click",play);
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){upto(V.length);cap.textContent=END;return;}
+ var started=false;
+ if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;play();}})},{threshold:.4}).observe(box);}else{upto(V.length);cap.textContent=END;}
+})();
 
 /* dots */
 function dots(id,red){var h="",idx=[];var g=$(id);for(var i=0;i<100;i++)idx.push(i);

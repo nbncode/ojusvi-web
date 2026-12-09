@@ -121,18 +121,19 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
 
     <form id="f3" novalidate hidden>
       <h2>Upload your documents</h2>
-      <p class="hint">PAN card, Aadhaar and a cancelled cheque are required. Photos or PDFs, up to 8 MB each. Files go to a private, access-controlled folder and are used only for your KYC and account opening.</p>
+      <p class="hint">Upload your PAN card, Aadhaar and a cancelled cheque, or tap "Will do this later" and send them afterwards. Photos or PDFs, up to 8 MB each. Files go to a private, access-controlled folder and are used only for your KYC and account opening.</p>
       <div class="up" data-kind="pan"><span class="ico">PAN</span><div><b>PAN card</b><span class="st">Not uploaded</span></div><label class="pick">Choose<input type="file" accept="image/*,application/pdf"></label></div>
       <div class="up" data-kind="aadhaar"><span class="ico">ID</span><div><b>Aadhaar · front</b><span class="st">Or one PDF with both sides</span></div><label class="pick">Choose<input type="file" accept="image/*,application/pdf"></label></div>
       <div class="up" data-kind="aadhaar_back"><span class="ico">ID</span><div><b>Aadhaar · back</b><span class="st">Optional if the front file has both sides</span></div><label class="pick">Choose<input type="file" accept="image/*,application/pdf"></label></div>
       <div class="up" data-kind="cheque"><span class="ico">₹</span><div><b>Cancelled cheque</b><span class="st">Not uploaded</span></div><label class="pick">Choose<input type="file" accept="image/*,application/pdf"></label></div>
+      <label class="check" for="consent"><input id="consent" type="checkbox" required><span>I agree that AMFI-registered distributor GoPlug Enterprises Private Limited (ARN-348380) and their representatives may contact me and use these details and documents to open my mutual fund account. Mutual fund investments are subject to market risks.</span></label>
       <p class="err" id="e3"></p>
-      <div class="actions"><button class="btn ghost" type="button" data-back>Back</button><button class="btn" type="submit">Continue</button></div>
-      
+      <div class="actions"><button class="btn ghost" type="button" data-back>Back</button><button class="btn" type="submit">Submit</button></div>
+      <button class="link" type="button" id="docsLater">Will do this later</button>
     </form>
 
     <form id="f4" novalidate hidden>
-      <h2>Who should receive this if something happens to you?</h2>
+      <h2>Whom are your nominees?</h2>
       <p class="hint">Add one or more nominees. Their shares must add up to 100%.</p>
       <div class="optout" role="group" aria-label="Nominee options">
         <label class="check" for="optLater"><input id="optLater" type="checkbox"><span>I will do it later</span></label>
@@ -141,9 +142,8 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
       <div id="noms" style="display:grid;gap:14px"></div>
       <button class="btn ghost small" type="button" id="addNom">+ Add another nominee</button>
       <div class="share" id="shareBar"><span>Total share</span><span id="shareTot">0%</span></div>
-      <label class="check" for="consent"><input id="consent" type="checkbox" required><span>I agree that AMFI-registered distributor GoPlug Enterprises Private Limited (ARN-348380) and their representatives may contact me and use these details and documents to open my mutual fund account. Mutual fund investments are subject to market risks.</span></label>
       <p class="err" id="e4"></p>
-      <div class="actions"><button class="btn ghost" type="button" data-back>Back</button><button class="btn" type="submit">Submit</button></div>
+      <div class="actions"><button class="btn ghost" type="button" data-back>Back</button><button class="btn" type="submit">Continue</button></div>
     </form>
 
     <div id="done" hidden style="display:grid;gap:14px">
@@ -189,7 +189,7 @@ const leadApi={
 <script>
 const KEY='ojv_lead',TTL=7*24*3600*1000;
 const $=id=>document.getElementById(id);
-const labels=['','Step 1 of 4 · Contact','Step 2 of 4 · Profile','Step 3 of 4 · Documents','Step 4 of 4 · Nominees'];
+const labels=['','Step 1 of 4 · Contact','Step 2 of 4 · Profile','Step 3 of 4 · Nominees','Step 4 of 4 · Documents'];
 const qs=new URLSearchParams(location.search);
 const src=(qs.get('src')||'direct').slice(0,60);
 
@@ -224,7 +224,7 @@ const amtVal=()=>Number(amt.value.replace(/\D/g,''));
 
 /* ---------- navigation ---------- */
 function go(step){state.step=step;save();
-  ['f1','f2','f3','f4','done'].forEach((id,i)=>$(id).hidden=(i+1)!==step);
+  ['f1','f2','f4','f3','done'].forEach((id,i)=>$(id).hidden=(i+1)!==step);
   document.querySelectorAll('.steps div').forEach((d,i)=>d.classList.toggle('on',i<Math.min(step,4)));
   $('stepLabel').textContent=step>4?'Submitted':labels[step];
   const d=state.data;['name','phone','phone2','email','pan','dob','father_name','mother_name','gender','payment_mode'].forEach(k=>{if(d[k]!=null&&$(k))$(k).value=d[k]});
@@ -236,7 +236,7 @@ function go(step){state.step=step;save();
     if(ms==='failed'){mm.textContent='We could not send the email to '+(d.email||'your address')+'. Check the address, or use the link below.';$('mailFail').hidden=false}
     else if(ms==='sent'){mm.textContent='Email sent to '+(d.email||'your address')+'. If it is not in your inbox in a few minutes, check spam.';$('mailFail').hidden=false}
     else $('mailFail').hidden=true}
-  if(step===4)renderNoms();
+  if(step===3)renderNoms();
   if(step===5)$('doneMsg').textContent=(state.data.docs_later||state.data.nominees_later)?'Thank you. Our team will call you within one working day. You can finish the remaining steps any time from the link we emailed you.':'Our team will call you within one working day to confirm your plan and complete KYC.';
   window.scrollTo(0,0)}
 async function send(step,data){if(!leadApi.ready())return {ok:true};
@@ -343,7 +343,11 @@ $('f2').onsubmit=e=>{e.preventDefault();const pc=panCheck();if(pc.error){showPan
   const payment_mode=$('payment_mode').value;if(!payment_mode)return err(2,'Select a payment mode.');
   submitStep(2,2,{pan:pc.pan,pan_type:pc.type,pan_check:pc.warn?'Warned: '+pc.reason+' (user confirmed)':'OK',dob:db.value,father_name,mother_name,gender,starting_investment:a,payment_mode},3)};
 $('f3').onsubmit=e=>{e.preventDefault();const miss=[['pan','PAN card'],['aadhaar','Aadhaar'],['cheque','cancelled cheque']].filter(([k])=>!state.files[k]).map(x=>x[1]);
-  if(miss.length)return err(3,'Still needed: '+miss.join(', ')+'. Please upload them to continue.');submitStep(3,3,{docs_later:''},4)};
+  if(miss.length)return err(3,'Still needed: '+miss.join(', ')+'. Upload them, or tap "Will do this later".');
+  if(!$('consent').checked)return err(3,'Tick the consent box to submit.');
+  submitStep(3,5,{docs_later:'',consent:'yes '+new Date().toISOString()},5)};
+$('docsLater').onclick=()=>{err(3,'');if(!$('consent').checked)return err(3,'Tick the consent box to submit.');
+  submitStep(3,5,{docs_later:'yes',consent:'yes '+new Date().toISOString()},5)};
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(Math.max(1,state.step-1)));
 
 /* ---------- uploads ---------- */
@@ -386,8 +390,7 @@ function shareTotal(){const t=state.noms.reduce((s,n)=>s+(Number(n.share)||0),0)
 $('addNom').onclick=()=>{if(state.noms.length>=MAXN)return;state.noms.push(blankNom());save();renderNoms()};
 function idOk(type,v){v=v.replace(/\s/g,'').toUpperCase();if(type==='PAN')return /^[A-Z]{5}\d{4}[A-Z]$/.test(v);if(type==='Aadhaar')return /^\d{12}$/.test(v);if(type==='Driving licence')return v.length>=8;return false}
 $('f4').onsubmit=e=>{e.preventDefault();err(4,'');
-  if($('optLater').checked||$('optNone').checked){if(!$('consent').checked)return err(4,'Tick the consent box to submit.');
-    return submitStep(4,5,{nominees_later:$('optLater').checked?'later':'does not wish to nominate',consent:'yes '+new Date().toISOString()},5)}
+  if($('optLater').checked||$('optNone').checked){return submitStep(4,3,{nominees_later:$('optLater').checked?'later':'does not wish to nominate'},4)}
   for(let i=0;i<state.noms.length;i++){const n=state.noms[i],p='Nominee '+(i+1)+': ';
     if((n.name||'').trim().length<2)return err(4,p+'enter the full name.');
     if(!n.dob)return err(4,p+'enter the date of birth.');
@@ -399,9 +402,8 @@ $('f4').onsubmit=e=>{e.preventDefault();err(4,'');
     if(n.email&&!emailOk(n.email))return err(4,p+'check the email address.');
     if(!n.same&&(n.address||'').trim().length<10)return err(4,p+'enter the address, or tick "same as in my Aadhaar".')}
   if(!shareTotal())return err(4,'Nominee shares must add up to exactly 100%.');
-  if(!$('consent').checked)return err(4,'Tick the consent box to submit.');
   const noms=state.noms.map(n=>({name:n.name.trim(),dob:n.dob,relationship:n.relationship,share:Number(n.share),id_type:n.id_type,id_number:n.id_number.replace(/\s/g,'').toUpperCase(),mobile:normPhone(n.mobile),email:(n.email||'').trim(),address:n.same?'Same as investor Aadhaar':(n.address||'').trim()}));
-  submitStep(4,5,{nominees:noms,nominees_later:'',consent:'yes '+new Date().toISOString()},5)};
+  submitStep(4,3,{nominees:noms,nominees_later:''},4)};
 
 /* ---------- start, resume from this phone, or resume from a saved link ---------- */
 async function boot(){const rid=qs.get('r');

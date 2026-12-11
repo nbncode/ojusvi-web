@@ -150,6 +150,8 @@ input:disabled,textarea:disabled{background:#f1ede6;color:var(--muted)}
       <h2>Thank you. We have your details.</h2>
       <p id="doneMsg">Our team will call you within one working day to confirm your plan and complete KYC.</p>
       <div class="banner" id="docsPending" hidden><b id="docsPendingMsg"></b><span class="hint">You can upload them now. Your other details are already saved.</span><button class="btn" type="button" id="docsGo">Upload documents</button></div>
+      <div id="editBox" hidden style="display:grid;gap:6px"><button class="btn ghost" type="button" id="editGo">Edit my details</button><span class="hint">You can change your details until we start processing your application.</span></div>
+      <p class="hint" id="lockedMsg" hidden>Your application is being processed, so it can no longer be changed online. To change anything, WhatsApp us at +91 99589 05337.</p>
       <button class="link" type="button" id="startNew">Start a new form for someone else</button>
     </div>
   </div>
@@ -240,7 +242,7 @@ function go(step){state.step=step;save();
     else $('mailFail').hidden=true}
   if(step===3)renderNoms();
   if(step===4&&state.data.consent)$('consent').checked=true;
-  if(step===5)showDocsPending();
+  if(step===5){showDocsPending();const L=!!state.locked;$('editBox').hidden=L;$('lockedMsg').hidden=!L;if(L)$('docsPending').hidden=true}
   if(step===5)$('doneMsg').textContent=(state.data.docs_later||state.data.nominees_later)?'Thank you. Our team will call you within one working day. You can finish the remaining steps any time from the link we emailed you.':'Our team will call you within one working day to confirm your plan and complete KYC.';
   window.scrollTo(0,0)}
 async function send(step,data){if(!leadApi.ready())return {ok:true};
@@ -283,7 +285,7 @@ function checkEmail(raw){const v=String(raw||'').trim().toLowerCase();
 const emailOk=v=>!!checkEmail(v).ok;
 async function submitStep(n,sendStep,data,next){const btn=$('f'+n).querySelector('[type=submit]');btn.disabled=true;err(n,'');
   try{const r=await send(sendStep,data);if(!r.ok)throw new Error(r.error);Object.assign(state.data,data);if(r.email_sent!==undefined)state.mailStatus=r.email_sent?'sent':'failed';go(next)}
-  catch(e){err(n,'Could not save. Check your connection and try again.')}
+  catch(e){err(n,(e&&e.message==='locked')?'Your application is already being processed, so it can no longer be changed online. WhatsApp us at +91 99589 05337.':'Could not save. Check your connection and try again.')}
   btn.disabled=false}
 $('mailBack').onclick=()=>go(1);
 $('mailResend').onclick=async()=>{const b=$('mailResend');b.disabled=true;try{const r=await leadApi.post({action:'resend',lead_id:state.id});state.mailStatus=r&&r.email_sent?'sent':'failed';save();go(2)}catch(e){}b.disabled=false};
@@ -366,7 +368,7 @@ document.querySelectorAll('.up').forEach(u=>{const inp=u.querySelector('input');
   try{const blob=await shrink(f);if(blob.size>8*1024*1024){st.textContent='Larger than 8 MB. Try a photo instead.';return}
     if(leadApi.ready()){const r=await leadApi.post({action:'file',lead_id:state.id,kind:u.dataset.kind,mime:blob.type||f.type,data:await toB64(blob)});if(!r.ok)throw new Error(r.error)}
     state.files[u.dataset.kind]=true;save();u.classList.add('done');st.textContent='Uploaded'}
-  catch(e){st.textContent=(e&&e.message)||'Upload failed. Try again.'}
+  catch(e){st.textContent=(e&&e.message==='locked')?'Already being processed. WhatsApp us to change documents.':((e&&e.message)||'Upload failed. Try again.')}
   inp.value=''}});
 
 /* ---------- nominees ---------- */
@@ -413,18 +415,19 @@ $('f4').onsubmit=e=>{e.preventDefault();err(4,'');
 function missingDocs(){return [['pan','PAN card'],['aadhaar','Aadhaar'],['cheque','cancelled cheque']].filter(([k])=>!(state&&state.files||{})[k]).map(x=>x[1])}
 function showDocsPending(){const m=missingDocs();$('docsPending').hidden=!m.length;if(m.length)$('docsPendingMsg').textContent='Documents still needed: '+m.join(', ')+'.'}
 $('docsGo').onclick=()=>go(4);
+$('editGo').onclick=()=>go(1);
 $('startNew').onclick=()=>{fresh();history.replaceState(null,'',location.pathname+(src!=='direct'?'?src='+encodeURIComponent(src):''));go(1)};
 
 /* ---------- start, resume from this phone, or resume from a saved link ---------- */
-async function boot(){const rid=qs.get('r');
+async function boot(){const rid=qs.get('r')||(state&&state.id)||'';let synced=false;
   if(rid&&/^[a-zA-Z0-9-]{8,60}$/.test(rid)&&leadApi.ready()){
     try{const r=await leadApi.get({action:'resume',lead:rid});
-      if(r.ok&&r.lead){state={id:rid,step:Math.min(Math.max(r.lead.step,1)+1,5),data:r.lead.data||{},files:r.lead.files||{},noms:r.lead.nominees||[],savedAt:Date.now()};
-        if(r.lead.step>=5)state.step=5;save()}}catch(e){}}
+      if(r.ok&&r.lead){state={id:rid,step:r.lead.step>=5?5:Math.min(Math.max(r.lead.step,1)+1,5),data:r.lead.data||{},files:r.lead.files||{},noms:r.lead.nominees||[],locked:r.lead.editable===false,status:r.lead.status||'',savedAt:Date.now()};save();synced=true}}catch(e){}}
+  if(state&&state.locked){$('resume').hidden=true;$('flow').hidden=false;go(5);return}
   if(state&&state.step>1&&state.step<5){$('resume').hidden=false;$('flow').hidden=true;$('resumeName').textContent=state.data.name?', '+state.data.name.split(' ')[0]:'';
     $('resumeGo').onclick=()=>{$('resume').hidden=true;$('flow').hidden=false;go(state.step)};
     $('resumeNew').onclick=()=>{fresh();$('resume').hidden=true;$('flow').hidden=false;history.replaceState(null,'',location.pathname+(src!=='direct'?'?src='+encodeURIComponent(src):''));go(1)}}
-  else{if(!state||state.step>=5&&!qs.get('r')&&!missingDocs().length)fresh();$('flow').hidden=false;go(state.step)}}
+  else{if(!state||state.step>=5&&!synced&&!qs.get('r')&&!missingDocs().length)fresh();$('flow').hidden=false;go(state.step)}}
 boot();
 
 /* Back-button support: each step is a browser history entry */

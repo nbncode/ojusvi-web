@@ -511,6 +511,19 @@ details[open]{background:#fffdf9}
 .final{background:linear-gradient(160deg,#1a4a2e 0%,#0f2e1c 100%)}
 .disc{font-size:.8rem;line-height:1.6}
 footer{letter-spacing:.01em}
+
+.wfgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:300px;margin:0 auto}
+.wfgrid i{aspect-ratio:1;border-radius:4px;transform:scale(0);transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.in .wfgrid i,.wfgrid.on i{transform:none}
+.wfleg{display:grid;gap:.45rem;margin-top:1rem}
+.wfleg div{display:grid;grid-template-columns:18px 1fr;align-items:start;gap:.6rem;font-size:.95rem;line-height:1.4}
+.wfleg i{margin-top:.25rem}
+.wfleg strong{color:var(--forest)}
+.wfleg small{display:block;font-size:.82rem;color:var(--muted)}
+.wfleg i{width:18px;height:18px;border-radius:4px;display:block}
+.wfleg b{font-family:var(--serif);font-size:1.3rem;color:var(--forest);font-variant-numeric:lining-nums tabular-nums}
+.wfleg span{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.wfgrid i{transform:none}}
 </style>
 </head>
 <body>
@@ -677,7 +690,7 @@ footer{letter-spacing:.01em}
   <div class="wrap">
     <div class="rules">
       <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M9.2 14.8l2 2 3.8-3.8"/></svg></div><div><h3 id="every-month">Every month</h3><p>About 1% of your money, which is around 12% a year. The full amount comes for the first 12 months.</p></div></div>
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M3.5 4.5l5.5 6.5 3.5-2.5 5.5 6"/><path d="M14.5 14.5h3.5V11"/><path d="M3.5 19.5h17" stroke-dasharray="2.2 2.4"/></svg></div><div><h3 id="bad-year">In a bad year</h3><p>The payment may dip, but it is built never to go below 0.70% a month. On ₹20 lakh, that means never below ₹14,000 a month.</p><p style="margin-top:.4rem">In our tests, this happened in fewer than 2 months out of 12, and mostly in very bad periods like Covid.<sup class="m">1</sup> Whatever is held back is paid back to you once the market recovers.</p></div></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M3.5 4.5l5.5 6.5 3.5-2.5 5.5 6"/><path d="M14.5 14.5h3.5V11"/><path d="M3.5 19.5h17" stroke-dasharray="2.2 2.4"/></svg></div><div><h3 id="bad-year">In a bad year</h3><p>The payment may dip, but it is built never to go below 0.70% a month. On ₹20 lakh, that means never below ₹14,000 a month.</p><p style="margin-top:.4rem">In our tests, the payment was ₹18,000 or more in 85% of months, and never below ₹15,000.<sup class="m">1</sup> Whatever is held back is paid back to you once the market recovers.</p></div></div>
       <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></div><div><h3 id="over-long-term">Over the long term</h3><p>In our tests on real market data from 2007 to 2026, SEMP earned about <b>14% a year (XIRR)</b>.<sup class="m">1</sup> Of that, about 12% was paid out to you, and about 2% stayed invested as a cushion for bad times.</p></div></div>
     </div>
     <div class="honest" style="margin-top:1rem"><p><b>Please remember:</b> this is what happened in the past, not a promise. Some years will be better and some worse. That is exactly why the 2% cushion exists.</p></div>
@@ -710,6 +723,19 @@ footer{letter-spacing:.01em}
     <div class="legend"><span style="--c:rgba(47,122,74,.35)">Above ₹20,000</span><span style="--c:rgba(171,86,55,.35)">Below ₹20,000</span></div>
     <div class="aplines"><span><i style="border-color:#2f7a4a"></i>₹20,000 = 12% a year</span><span><i style="border-color:#ab5637"></i>₹15,000 = 9% a year</span><span><i style="border-color:#b23b2e;border-top-style:dotted"></i>Floor ₹14,000</span></div>
     <p style="margin-top:.8rem">Even in the worst months, the payment <b>never went below ₹15,200</b>. It never came close to the ₹14,000 floor.</p>
+    <h2 id="lower-than-20000" style="margin-top:2rem">How often was payment lower than ₹20,000?<sup class="m">1</sup></h2>
+    <p>In our tests, the payment was ₹18,000 or more in 85% of months, and never below ₹15,000.</p>
+    <p class="read"><b>How to read this:</b> each square is 1 out of every 100 months.</p>
+    <div class="card wf">
+      <div class="wfgrid" id="wfGrid" role="img" aria-label="Out of every 100 months: 58 at 20,000 rupees or more, 27 between 18,000 and 20,000, 9 between 17,000 and 18,000, 6 between 15,000 and 17,000."></div>
+      <div class="wfleg">
+        <div><i style="background:#2f7a4a"></i><span>in <b>58%</b> of months: <strong>₹20,000 or more</strong><small>(i.e., 12% annually, 1% monthly)</small></span></div>
+        <div><i style="background:#a0b291"></i><span>in <b>27%</b> of months: <strong>₹18,000 – ₹20,000</strong><small>(at least 0.90% monthly, pro-rates to 10.80% p.a.)</small></span></div>
+        <div><i style="background:#d9a441"></i><span>in <b>9%</b> of months: <strong>₹17,000 – ₹18,000</strong><small>(at least 0.85% monthly, pro-rates to 10.20% p.a.)</small></span></div>
+        <div><i style="background:#ab5637"></i><span>in <b>6%</b> of months: <strong>₹15,000 – ₹17,000</strong><small>(at least 0.75% monthly, pro-rates to 9.00% p.a.)</small></span></div>
+      </div>
+    </div>
+    <p class="tiny">Monthly payments on ₹20 lakh, September 2007 to November 2026 (231 months), rounded to whole per cent.</p>
     <p class="tiny">Back-test on ₹20 lakh, September 2007 to November 2026. ₹20,000 a month = 12% a year; ₹15,000 = 9% a year. Past results, not a promise.</p>
   </div>
 </section>
@@ -1391,6 +1417,13 @@ up.addEventListener("click",function(){if(ret==null)return;var el=retEl,y=ret;re
  document.addEventListener("pointerdown",function(e){if(!box.contains(e.target))hide()});
 })();
 
+</script>
+<script>
+/* 100-square grid: share of months in each payment band */
+(function(){var g=document.getElementById("wfGrid");if(!g)return;var B=[[58,"#2f7a4a"],[27,"#a0b291"],[9,"#d9a441"],[6,"#ab5637"]],h="",n=0;
+ B.forEach(function(b){for(var k=0;k<b[0];k++){h+='<i style="background:'+b[1]+';transition-delay:'+(n*0.012).toFixed(3)+'s"></i>';n++;}});g.innerHTML=h;
+ if(!("IntersectionObserver" in window)){g.classList.add("on");return;}
+ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){g.classList.add("on");o.disconnect();}})},{threshold:.3}).observe(g);})();
 </script>
 </body>
 </html>

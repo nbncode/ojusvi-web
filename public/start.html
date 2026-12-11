@@ -417,7 +417,7 @@ $('startNew').onclick=()=>{fresh();history.replaceState(null,'',location.pathnam
 
 /* ---------- start, resume from this phone, or resume from a saved link ---------- */
 async function boot(){const rid=qs.get('r');
-  if(rid&&/^[a-zA-Z0-9-]{8,60}$/.test(rid)&&leadApi.ready()&&(!state||state.id!==rid)){
+  if(rid&&/^[a-zA-Z0-9-]{8,60}$/.test(rid)&&leadApi.ready()){
     try{const r=await leadApi.get({action:'resume',lead:rid});
       if(r.ok&&r.lead){state={id:rid,step:Math.min(Math.max(r.lead.step,1)+1,5),data:r.lead.data||{},files:r.lead.files||{},noms:r.lead.nominees||[],savedAt:Date.now()};
         if(r.lead.step>=5)state.step=5;save()}}catch(e){}}

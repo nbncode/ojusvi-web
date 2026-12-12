@@ -201,6 +201,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:2rem;margin:.4rem 
 .floor .n{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--amber);line-height:1;white-space:nowrap}
 
 /* stacked */
+.cmp{margin:.8rem 0}.cmpr{display:flex;align-items:center;gap:.6rem;margin:.35rem 0}.cmpl{flex:0 0 3.6rem;font-weight:700;font-size:.9rem}.cmpt{flex:1;min-width:0}.cmpt i{display:flex;align-items:center;justify-content:flex-end;padding-right:.7rem;height:2.4rem;border-radius:10px;font-style:normal;font-weight:700}
 .stack{display:flex;height:3.2rem;border-radius:12px;overflow:hidden;margin:.6rem 0}
 .stack i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700;font-size:.9rem;transform-origin:left;transform:scaleX(0);transition:transform 1s}
 .in .stack i{transform:scaleX(1)}
@@ -685,28 +686,35 @@ footer{letter-spacing:.01em}
   </div>
 </section>
 <div class="chapter" id="expect"><div class="wrap"><div class="eyebrow">Question 4</div><h2 id="what-should-i-realistically-expect">"What should I realistically expect?"</h2><p>An honest picture, good years and bad.</p></div></div>
+<section class="alt rv" id="growth">
+  <div class="wrap">
+    <div class="eyebrow">Where does the money come from?</div>
+    <h2 id="semp-pays-out-most-what">SEMP earns ~14% a year on average</h2>
+    <p>In 19+ years, SEMP grew about <b>14% a year on average</b> v/s Nifty's <b>10%</b>.<sup class="m">1</sup></p>
+    <span id="over-long-term"></span>
+    <div class="cmp" id="vs-nifty" role="img" aria-label="Average a year, April 2007 to October 2026: SEMP 14 per cent, Nifty 10 per cent">
+      <div class="cmpr"><span class="cmpl">SEMP</span><div class="cmpt"><i style="width:100%;background:var(--forest);color:#fff">14%</i></div></div>
+      <div class="cmpr"><span class="cmpl">Nifty</span><div class="cmpt"><i style="width:71.4%;background:#a0b291;color:#141d16">10%</i></div></div>
+    </div>
+    <a class="btn cta block" id="see-performance" style="margin:1rem 0" href="#years">See performance against Nifty, midcap, multi-asset →</a>
+    <p>Out of SEMP's 14%:</p>
+    <div class="stack"><i style="flex:12;background:var(--forest)">12% paid to you</i><i style="flex:2;background:var(--amber);transition-delay:.3s">2%</i></div>
+    <div class="legend"><span style="--c:var(--forest)">Paid to you</span><span style="--c:var(--amber)">Kept invested</span></div>
+    <p style="margin-top:.8rem"><b>12%</b> came to you as monthly payments. <b>2%</b> stayed invested, so your savings keep growing slowly and there is a cushion ready for bad years and for your family.</p>
+    <div class="honest" id="please-remember" style="margin-top:1rem"><p><b>Please remember:</b> this is what happened in the past, not a promise. Some years will be better and some worse. That is exactly why the 2% cushion exists.</p></div>
+  </div>
+</section>
 
 <section class="rv">
   <div class="wrap">
     <div class="rules">
       <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M9.2 14.8l2 2 3.8-3.8"/></svg></div><div><h3 id="every-month">Every month</h3><p>About 1% of your money, which is around 12% a year. The full amount comes for the first 12 months.</p></div></div>
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M3.5 4.5l5.5 6.5 3.5-2.5 5.5 6"/><path d="M14.5 14.5h3.5V11"/><path d="M3.5 19.5h17" stroke-dasharray="2.2 2.4"/></svg></div><div><h3 id="bad-year">In a bad year</h3><p>The payment may dip, but it is built never to go below 0.70% a month. On ₹20 lakh, that means never below ₹14,000 a month.</p><p style="margin-top:.4rem">In our tests, the payment was ₹18,000 or more in 85% of months, and never below ₹15,000.<sup class="m">1</sup> Whatever is held back is paid back to you once the market recovers.</p></div></div>
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></div><div><h3 id="over-long-term">Over the long term</h3><p>In our tests on real market data from 2007 to 2026, SEMP earned about <b>14% a year (XIRR)</b>.<sup class="m">1</sup> Of that, about 12% was paid out to you, and about 2% stayed invested as a cushion for bad times.</p></div></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#153c25" stroke-width="2"><path d="M3.5 4.5l5.5 6.5 3.5-2.5 5.5 6"/><path d="M14.5 14.5h3.5V11"/><path d="M3.5 19.5h17" stroke-dasharray="2.2 2.4"/></svg></div><div><h3 id="bad-year">In a bad year</h3><p>The payment may dip, but it is built never to go below 0.70% a month. On ₹20 lakh, that means never below ₹14,000 a month.</p><p style="margin-top:.4rem">In our tests, the payment was ₹18,000 or more in 85% of months, and never below ₹15,000.<sup class="m">1</sup> <a href="#lower-than-20000">See how often →</a> Whatever is held back is paid back to you once the market recovers.</p></div></div>
     </div>
-    <div class="honest" style="margin-top:1rem"><p><b>Please remember:</b> this is what happened in the past, not a promise. Some years will be better and some worse. That is exactly why the 2% cushion exists.</p></div>
   </div>
 </section>
-<section class="alt rv" id="growth">
-  <div class="wrap">
-    <div class="eyebrow">Where does the money come from?</div>
-    <h2 id="semp-pays-out-most-what">SEMP pays out most of what it earns</h2>
-    <p>We checked SEMP against real market data from the last 20 years. On average, its investments grew by about <b>14% a year</b>.<sup class="m">1</sup> Out of that:</p>
-    <div class="stack"><i style="flex:12;background:var(--forest)">12% paid to you</i><i style="flex:2;background:var(--amber);transition-delay:.3s">2%</i></div>
-    <div class="legend"><span style="--c:var(--forest)">Paid to you</span><span style="--c:var(--amber)">Kept invested</span></div>
-    <p style="margin-top:.8rem"><b>12%</b> came to you as monthly payments. <b>2%</b> stayed invested, so your savings keep growing slowly and there is a cushion ready for bad years and for your family.</p>
-  </div>
-</section>
-<section class="rv" id="actual-payouts">
+
+<section class="alt rv" id="actual-payouts">
   <div class="wrap">
     <div class="eyebrow">How the payments actually looked</div>
     <h2>19+ years, 231 consecutive monthly payments<sup class="m">1</sup></h2>
@@ -735,8 +743,8 @@ footer{letter-spacing:.01em}
         <div><i style="background:#ab5637"></i><span>in <b>6%</b> of months: <strong>₹15,000 – ₹17,000</strong><small>(at least 0.75% monthly, pro-rates to 9.00% p.a.)</small></span></div>
       </div>
     </div>
-    <p class="tiny">Monthly payments on ₹20 lakh, September 2007 to November 2026 (231 months), rounded to whole per cent.</p>
-    <p class="tiny">Back-test on ₹20 lakh, September 2007 to November 2026. ₹20,000 a month = 12% a year; ₹15,000 = 9% a year. Past results, not a promise.</p>
+    <a class="btn cta block" id="see-performance-grid" style="margin:1rem 0" href="#years">See performance against Nifty, midcap, multi-asset →</a>
+    <p class="tiny">Monthly payments on ₹20 lakh, September 2007 to November 2026 (231 months), rounded to whole per cent. ₹20,000 a month = 12% a year; ₹15,000 = 9% a year. Past results, not a promise.</p>
   </div>
 </section>
 <div class="chapter" id="how"><div class="wrap"><div class="eyebrow">Question 5</div><h2 id="how-do-actually-do">"How do you actually do it?"</h2><p>In simple words, without the jargon.</p></div></div>
@@ -942,7 +950,7 @@ footer{letter-spacing:.01em}
   <div class="wrap">
     <div class="eyebrow">How we use AI</div>
     <h2 id="ai-checks-market-every-month">AI checks the market every month. You approve every step.</h2>
-    <p>Every month, our AI, trained on 20 years of market data, looks at four things:</p>
+    <p>Every month, our AI, trained on 19+ years of market data, looks at four things:</p>
     <div class="ai">
       <div class="row">
         <div class="n"><b>Valuation</b>Cheap or expensive?</div>
@@ -999,7 +1007,7 @@ footer{letter-spacing:.01em}
       <div><b>P/E 20</b>…expensive at another</div>
     </div>
     <p class="small muted">(P/E tells you how many years of company profit you are paying for when you invest in equities.)</p>
-    <p>Many things decide whether the market is cheap or costly: interest rates, how fast companies are growing, and the mood of investors. Our AI looks at all of these together, using 20 years of history. It judges this far better than a fixed formula can.</p>
+    <p>Many things decide whether the market is cheap or costly: interest rates, how fast companies are growing, and the mood of investors. Our AI looks at all of these together, using 19+ years of history. It judges this far better than a fixed formula can.</p>
     <div class="states">
       <div class="state"><span class="dot" style="background:var(--terra)"></span><p><b>Market too high:</b> SEMP moves some money to gold and debt funds.</p></div>
       <div class="state"><span class="dot" style="background:var(--good)"></span><p><b>Market cheap:</b> SEMP moves money into equity mutual funds, to gain when prices rise.</p></div>
@@ -1041,7 +1049,7 @@ footer{letter-spacing:.01em}
     <div id="yrCards"></div>
     <div class="legend" style="margin-top:.4rem"><span style="--c:var(--forest)">Paid to you</span><span style="--c:var(--sage)">Still invested</span></div>
     <p class="small" style="margin-top:.6rem">Across all start months since 2007, SEMP ended up ahead of both the Nifty and an FD <b>94 times out of 100</b>.<sup class="m">1</sup></p>
-    <p class="tiny">Every option pays out the same amount SEMP paid that month: ₹20,000 normally, ₹14,000–₹20,000 in deep falls. Figures up to September 2026, in ₹ lakh.</p>
+    <p class="tiny">Every option pays out the same amount SEMP paid that month: ₹20,000 normally, ₹14,000–₹20,000 in deep falls. Figures up to October 2026, in ₹ lakh.</p>
     <div class="ask"><p>Want to see this for your amount?</p><a class="btn wa" data-wa="Hi, I read about SEMP. Can you show me what it would look like for my amount?" href="#"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.3-.4.8-.4 1 0l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.4.2.4.7 0 1-.6.6-1.5 1-2.4.7-2.4-.8-4.3-2.7-5.1-5.1-.3-.9.1-1.8.7-2.4z" fill="currentColor" stroke="none"/></svg>Ask on WhatsApp</a></div>
   </div>
 </section>
@@ -1090,7 +1098,7 @@ footer{letter-spacing:.01em}
     <ol>
       <li>Mutual fund investments are subject to market risks, read all scheme related documents carefully.</li>
       <li><b>Payout design:</b> the target of about 1% a month and the floor of ₹14,000 a month on ₹20 lakh are design rules of the plan, not guaranteed returns. The floor applies while the portfolio has value; a severe, prolonged fall could exhaust it. Repayment of amounts held back depends on market recovery.</li>
-      <li><sup class="m">1</sup> <b>Back-test:</b> AlphaSqr back-test on month-end returns of regular-plan growth options, April 2007 to September 2026, before tax and exit loads; FD at 7%. In the start-year comparison, every option pays out the same amount SEMP paid each month. Comparators: Tata Mid Cap Fund, a Nifty 50 index fund (ICICI Pru Nifty 50 Index Fund NAV as proxy) and ICICI Pru Multi Asset Allocation Fund. The rules were chosen after studying this history. Not client results. Past performance does not indicate future results.</li>
+      <li><sup class="m">1</sup> <b>Back-test:</b> AlphaSqr back-test on month-end returns of regular-plan growth options, April 2007 to October 2026, before tax and exit loads; FD at 7%. In the start-year comparison, every option pays out the same amount SEMP paid each month. Comparators: Tata Mid Cap Fund, a Nifty 50 index fund (ICICI Pru Nifty 50 Index Fund NAV as proxy) and ICICI Pru Multi Asset Allocation Fund. SEMP's 14% a year (XIRR) and the Nifty's 10% a year are annual averages for April 2007 to October 2026; the Nifty figure uses the ICICI Pru Nifty 50 Index Fund NAV as proxy. The rules were chosen after studying this history. Not client results. Past performance does not indicate future results.</li>
       <li><sup class="m">2</sup> <b>Simulation:</b> Monte Carlo simulation of 20,000 scenarios built from historical behaviour. A screening tool, not a forecast.</li>
       <li><b>Illustration:</b> ₹20 lakh is an example only. Charts marked "illustration" show the idea, not actual data. Tax figures are approximate, assume long-term holding and current rules, and include 4% cess on slab tax. Confirm with your Chartered Accountant.</li>
       <li><b>AI:</b> AI-built rules suggest each month's action. Every instruction is approved by you with an OTP.</li>

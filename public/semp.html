@@ -202,6 +202,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:2rem;margin:.4rem 
 
 /* stacked */
 .cmp{margin:.8rem 0}.cmpr{display:flex;align-items:center;gap:.6rem;margin:.35rem 0}.cmpl{flex:0 0 3.6rem;font-weight:700;font-size:.9rem}.cmpt{flex:1;min-width:0}.cmpt i{display:flex;align-items:center;justify-content:flex-end;padding-right:.7rem;height:2.4rem;border-radius:10px;font-style:normal;font-weight:700}
+.aphd{display:flex;flex-wrap:wrap;gap:.2rem .8rem;justify-content:space-between;align-items:baseline;margin:0 0 .5rem}.aphd b{font-size:.92rem;color:var(--forest)}.aphd span{font-size:.82rem;color:var(--amber);font-weight:700}
 /* regular vs direct popup */
 .sheet{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center;background:rgba(12,43,25,.55)}
 .sheet[hidden]{display:none}
@@ -744,19 +745,21 @@ footer{letter-spacing:.01em}
   <div class="wrap">
     <div class="eyebrow">How the payments actually looked</div>
     <h2>~20 years, 231 consecutive monthly payments<sup class="m">1</sup></h2>
-    <p>Here is every monthly payment SEMP would have made on ₹20 lakh, starting September 2007, through the 2008 crash, Covid and everything since.</p>
+    <p>Here are the yearly averages of the monthly payments SEMP would have made on ₹20 lakh, through the 2008 crash, Covid and everything since.</p>
     <div class="kp">
-      <div><b>₹15,200</b><span>Lowest payment<br>Apr–Jun 2020 (Covid)</span></div>
-      <div><b>₹24,200</b><span>Highest payment<br>Oct–Nov 2021</span></div>
+      <div><b>₹15,200</b><span>Lowest single month<br>during Covid</span></div>
+      <div><b>₹24,200</b><span>Highest single month<br>in the 2021 recovery</span></div>
     </div>
-    <p class="read"><b>How to read this:</b> the line is the payment each month. <b style="color:#2f7a4a">Green</b> is above ₹20,000, <b style="color:#ab5637">orange</b> is below. Tap the chart to see any month.</p>
+    <p class="read"><b>How to read this:</b> each bar is the average monthly payment in one year. <b style="color:#2f7a4a">Green</b> is ₹20,000 or more, <b style="color:#ab5637">orange</b> is below. Tap a bar to read it. An average can hide a bad month, so the lowest single month is shown above the chart.</p>
     <div class="chart ap" id="apChart">
-      <svg id="apSvg" viewBox="0 0 340 250" role="img" aria-label="Monthly payment on 20 lakh rupees from September 2007 to November 2026. It stayed between 15,200 and 24,200 rupees."></svg>
+      <div class="aphd"><b>Yearly average of monthly payments</b><span>Lowest single month: ₹15,200</span></div>
+      <svg id="apSvg" viewBox="0 0 340 250" role="img" aria-label="Yearly average of the monthly payment on 20 lakh rupees. Every yearly average was between 16,100 and 21,700 rupees. The lowest single month was 15,200 rupees."></svg>
       <div class="aptip" id="apTip"></div>
     </div>
-    <div class="legend"><span style="--c:rgba(47,122,74,.35)">Above ₹20,000</span><span style="--c:rgba(171,86,55,.35)">Below ₹20,000</span></div>
+    <div class="legend"><span style="--c:rgba(47,122,74,.6)">₹20,000 or more</span><span style="--c:rgba(171,86,55,.6)">Below ₹20,000</span></div>
     <div class="aplines"><span><i style="border-color:#2f7a4a"></i>₹20,000 = 12% a year</span><span><i style="border-color:#ab5637"></i>₹15,000 = 9% a year</span><span><i style="border-color:#b23b2e;border-top-style:dotted"></i>Floor ₹14,000</span></div>
-    <p style="margin-top:.8rem">Even in the worst months, the payment <b>never went below ₹15,200</b>. It never came close to the ₹14,000 floor.</p>
+    <p style="margin-top:.8rem">Even in the worst single month, the payment <b>never went below ₹15,200</b>. It never came close to the ₹14,000 floor.</p>
+    <p class="tiny" style="margin-top:-.4rem">2007 and 2026 are part years.</p>
     <h2 id="lower-than-20000" style="margin-top:2rem">How often was payment lower than ₹20,000?<sup class="m">1</sup></h2>
     <p>In our tests, the payment was ₹18,000 or more in 85% of months, and never below ₹15,000.</p>
     <p class="read"><b>How to read this:</b> each square is 1 out of every 100 months.</p>
@@ -786,16 +789,12 @@ footer{letter-spacing:.01em}
     </div>
     <p class="read"><b>How to read this:</b> the line on top is the market. Each month, one pot pays you. Watch how the equities pot is left to rest when the market falls. The bars at the bottom are your payments on ₹20 lakh, coloured by the pot that paid.</p>
     <div class="chart cal" id="cal">
-      <svg viewBox="0 0 345 300" role="img" aria-label="Illustration: twelve monthly payments of 20,000 rupees. Equities pay while the market rises; gold and debt pay while it falls, so equities rest and are not sold low; equities pay again after it recovers." font-family="system-ui,sans-serif"><defs><linearGradient id="calG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4a" stop-opacity=".22"/><stop offset="1" stop-color="#2f7a4a" stop-opacity="0"/></linearGradient><clipPath id="cj0"><path d="M32 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath><clipPath id="cj1"><path d="M142 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath><clipPath id="cj2"><path d="M252 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath></defs><text x="6" y="11" font-size="11" fill="#4e594f">Market</text><polygon id="calArea" fill="url(#calG)" points=""/><polyline id="calLine" fill="none" stroke="#141d16" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points=""/><circle id="calDot" r="4" fill="#141d16" stroke="#fff" stroke-width="2" opacity="0"/><g class="pot" id="pot0"><path class="jar" d="M32 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj0)"><rect class="liq" id="liq0" x="22" y="92" width="80" height="76" fill="#2f7a4a" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="36" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="62" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7a4a">Equities</text></g><g class="pot" id="pot1"><path class="jar" d="M142 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj1)"><rect class="liq" id="liq1" x="132" y="92" width="80" height="76" fill="#d9a441" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="146" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="172" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5519">Gold</text></g><g class="pot" id="pot2"><path class="jar" d="M252 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj2)"><rect class="liq" id="liq2" x="242" y="92" width="80" height="76" fill="#a3aca5" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="256" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="282" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#4e594f">Debt</text></g><g id="calRest"><rect x="13" y="105" width="98" height="21" rx="10.5" fill="#fff" stroke="#153c25" stroke-width="1.2"/><text x="62" y="119.5" text-anchor="middle" font-size="10" font-weight="700" fill="#153c25">Resting, not sold</text></g><line x1="20" y1="199" x2="36" y2="199" stroke="#153c25" stroke-width="2"/><text x="41" y="203" font-size="10.5" font-weight="700" fill="#153c25">₹20,000</text><line x1="120" y1="199" x2="136" y2="199" stroke="#b23b2e" stroke-width="2" stroke-dasharray="3 3"/><text x="141" y="203" font-size="10.5" font-weight="700" fill="#b23b2e">Floor: never below ₹14,000</text><line x1="20" y1="246" x2="340" y2="246" stroke="#153c25" stroke-dasharray="4 4" opacity=".7"/><line x1="20" y1="255.6" x2="340" y2="255.6" stroke="#b23b2e" stroke-dasharray="3 4"/><g id="calBars"></g><g id="calVals" font-size="10" font-weight="700" text-anchor="middle"></g><g id="calMonths" font-size="11" fill="#4e594f" text-anchor="middle"></g><g id="calCoin" opacity="0" text-anchor="middle"><circle r="7.5" fill="#f3d39b" stroke="#ab5637" stroke-width="1.6"/><text y="3.3" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8a4329">₹</text></g></svg>
+      <svg viewBox="0 0 345 300" role="img" aria-label="Illustration: twelve monthly payments of 20,000 rupees, each coloured by the pot that paid. After a fall, equities are left to rest and recover." font-family="system-ui,sans-serif"><defs><linearGradient id="calG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4a" stop-opacity=".22"/><stop offset="1" stop-color="#2f7a4a" stop-opacity="0"/></linearGradient><clipPath id="cj0"><path d="M32 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath><clipPath id="cj1"><path d="M142 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath><clipPath id="cj2"><path d="M252 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/></clipPath></defs><text x="6" y="11" font-size="11" fill="#4e594f">Market</text><polygon id="calArea" fill="url(#calG)" points=""/><polyline id="calLine" fill="none" stroke="#141d16" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points=""/><circle id="calDot" r="4" fill="#141d16" stroke="#fff" stroke-width="2" opacity="0"/><g class="pot" id="pot0"><path class="jar" d="M32 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj0)"><rect class="liq" id="liq0" x="22" y="92" width="80" height="76" fill="#2f7a4a" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="36" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="62" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7a4a">Equities</text></g><g class="pot" id="pot1"><path class="jar" d="M142 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj1)"><rect class="liq" id="liq1" x="132" y="92" width="80" height="76" fill="#d9a441" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="146" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="172" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5519">Gold</text></g><g class="pot" id="pot2"><path class="jar" d="M252 92h60a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12h-52a12 12 0 0 1-12-12v-56a8 8 0 0 1 8-8z"/><g clip-path="url(#cj2)"><rect class="liq" id="liq2" x="242" y="92" width="80" height="76" fill="#a3aca5" opacity=".9" style="transform:scaleY(.5)"/></g><rect x="256" y="85" width="52" height="8" rx="3" fill="#e8e2d6"/><text x="282" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#4e594f">Debt</text></g><g id="calRest"><rect x="13" y="105" width="98" height="21" rx="10.5" fill="#fff" stroke="#153c25" stroke-width="1.2"/><text x="62" y="119.5" text-anchor="middle" font-size="10" font-weight="700" fill="#153c25">Resting, not sold</text></g><line x1="20" y1="199" x2="36" y2="199" stroke="#153c25" stroke-width="2"/><text x="41" y="203" font-size="10.5" font-weight="700" fill="#153c25">₹20,000</text><line x1="120" y1="199" x2="136" y2="199" stroke="#b23b2e" stroke-width="2" stroke-dasharray="3 3"/><text x="141" y="203" font-size="10.5" font-weight="700" fill="#b23b2e">Floor: never below ₹14,000</text><line x1="20" y1="246" x2="340" y2="246" stroke="#153c25" stroke-dasharray="4 4" opacity=".7"/><line x1="20" y1="255.6" x2="340" y2="255.6" stroke="#b23b2e" stroke-dasharray="3 4"/><g id="calBars"></g><g id="calVals" font-size="10" font-weight="700" text-anchor="middle"></g><g id="calMonths" font-size="11" fill="#4e594f" text-anchor="middle"></g><g id="calCoin" opacity="0" text-anchor="middle"><circle r="7.5" fill="#f3d39b" stroke="#ab5637" stroke-width="1.6"/><text y="3.3" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8a4329">₹</text></g></svg>
       <p class="potcap" id="calCap" aria-live="polite"></p>
       <p class="tiny" style="text-align:center;margin:0">A typical later year (from year 2 onwards). Illustration on ₹20 lakh.</p>
     </div>
     <div class="potsteps">
-      <div><b>Every month, our AI checks the market</b> and decides which pot pays you.</div>
-      <div><b>When equities have done well,</b> your payment comes from equities, so you book the gains.</div>
-      <div><b>When equities fall,</b> your payment comes from gold and debt funds instead. Your equities are left alone to recover.</div>
-      <div><b>When the market looks too costly,</b> some money moves to safety. When it is cheap, more goes into equities.</div>
-      <div><b>Which fund is sold is decided by AI,</b> after weighing many things together: where the market is heading, how costly or cheap it is, how much of your savings each fund holds, how much each fund has gained, and the tax impact on you.</div>
+      <div><b>Each month, SEMP decides which pot your payment should come from,</b> so that equities get time to recover after a fall.</div>
       <div><b>Nothing moves without your OTP.</b> You approve every step on your own phone.</div>
     </div>
     <div class="card" id="bothfall" style="margin-top:1rem;border-left:5px solid var(--amber)">
@@ -835,7 +834,7 @@ footer{letter-spacing:.01em}
       <div class="opt"><div class="nm"><span>ICICI Pru Multi Asset Allocation Fund</span><span class="tag out">Money ran out, Feb 2018</span></div></div>
       <div class="opt semp"><div class="nm"><span>SEMP</span><span class="tag ok">Still paying</span></div><div class="nums"><span>Paid so far <b>₹44.1 lakh</b></span><span>Still invested <b>₹25.4 lakh</b></span></div></div>
     </div>
-    <p>SEMP does what one fund cannot: it spreads your money across equities, gold and debt funds, decides every month which one pays you, and moves to safety when the market runs too high. Doing this by hand, every month, for 20–30 years, is hard even for professionals.</p>
+    <p>SEMP does what one fund cannot: it spreads your money across equities, gold and debt funds, decides every month which one pays you, and adjusts the mix as market conditions change. Doing this by hand, every month, for 20–30 years, is hard even for professionals.</p>
     <a class="btn cta block" href="#years">See what would have happened in other years →</a>
   </div>
 </section>
@@ -864,7 +863,7 @@ footer{letter-spacing:.01em}
     <details id="faq-who"><summary>Who are Ojusvi and AlphaSqr?</summary><p>Ojusvi (Ojusvi Goodhealth Pvt Ltd) is a social venture for senior citizens; it runs the sessions and this page and does not handle your money. AlphaSqr is the brand name of GoPlug Enterprises Pvt Ltd, an AMFI-registered mutual fund distributor (ARN-348380), which runs SEMP. <a href="#whoweare">See who does what.</a></p></details>
     <details id="faq-distributor"><summary>How is SEMP different from a usual mutual fund distributor?</summary>
       <p>Most distributors can set up an SWP for you, but it usually takes the same amount from the same fund every month, whatever the market is doing.</p>
-      <p>Think of AlphaSqr as a different kind of distributor. Before offering SEMP, we used AI to test 3.6 million fund combinations across 20,000 market scenarios. Every month, the SEMP system decides which fund your payment should come from, and you approve it with an OTP.</p>
+      <p>Think of AlphaSqr as a different kind of distributor. Before offering SEMP, we used AI to test it across 20,000 market scenarios. Every month, the SEMP system decides which fund your payment should come from, and you approve it with an OTP.</p>
       <p>On cost: part of your money sits in low-cost gold and debt funds, so the overall cost stays low. The extra cost compared with buying the same funds directly is under 0.5% a year, and every payment figure on this page is already after this cost.</p>
       <p><b>How SEMP compares with what is usually offered:</b></p>
       <ol style="padding-left:1.2rem;margin:0 0 .9rem">
@@ -877,9 +876,9 @@ footer{letter-spacing:.01em}
     <details id="faq-churn"><summary>How often will my funds be bought and sold?</summary>
       <p>Very rarely. We try to avoid unnecessary buying and selling. Most rebalancing happens through your monthly withdrawals, and a fund is replaced only when there is a genuine reason. There are three situations where some churn can happen:</p>
       <ol style="padding-left:1.2rem;margin:0 0 .6rem">
-        <li style="margin-bottom:.6rem"><b>You invest when the market is overheated.</b> Up to 40% of your new money may first be parked in debt funds, then moved into equities gradually over 6–12 months, depending on the market. This is a one-time step, and only in extreme conditions.</li>
+        <li style="margin-bottom:.6rem"><b>You invest when the market is overheated.</b> When markets look expensive, part of your new money may first go into debt funds and move into equities in steps. We show you the plan before you approve it.</li>
         <li style="margin-bottom:.6rem"><b>The equity market becomes overheated or undervalued.</b> Most of the adjustment between equity, debt and gold is done through your withdrawals. Actual churn is around 10% of the portfolio, typically once every 2–3 years.</li>
-        <li><b>A fund underperforms badly.</b> No single fund is more than 20% of your portfolio. If a fund has to be replaced, most of the change is again done through withdrawals, so actual churn stays below 20%. This happens very rarely.</li>
+        <li><b>A fund underperforms badly.</b> If a fund has to be replaced, most of the change is again done through withdrawals, so actual churn stays below 20%. This happens very rarely.</li>
       </ol>
     </details>
     <details id="faq-cost"><summary>What does it cost?</summary><p>Nothing extra. Our fee (about 0.4% a year, which is about ₹40,000 a year on ₹1 crore) is already built into the mutual funds' own charges. You do not pay us anything separately. All payment figures on this page already have this cost taken out. <a href="#faq-regular-expensive">Aren't regular funds expensive?</a></p></details>
@@ -977,76 +976,31 @@ footer{letter-spacing:.01em}
   <div class="wrap">
     <div class="eyebrow">How we use AI</div>
     <h2 id="ai-checks-market-every-month">AI checks the market every month. You approve every step.</h2>
-    <p>Every month, our AI, trained on ~20 years of market data, looks at four things:</p>
+    <p>Every month, SEMP reviews the market and your portfolio, then suggests what to do. Nothing happens without your approval.</p>
     <div class="ai">
-      <div class="row">
-        <div class="n"><b>Valuation</b>Cheap or expensive?</div>
-        <div class="n"><b>Trend</b>Rising, falling or flat?</div>
-        <div class="n"><b>Stress</b>Calm or crashing?</div>
-        <div class="n"><b>Your portfolio</b>Mix and payouts so far</div>
-      </div>
-      <div class="arrow"></div>
-      <div class="core">AI</div>
-      <div class="arrow"></div>
-      <div class="row three">
-        <div class="n"><b>Invest</b>Where new money goes</div>
-        <div class="n"><b>Rebalance</b>Equity, gold, debt</div>
-        <div class="n"><b>Withdraw</b>Which fund pays you</div>
-      </div>
-      <div class="arrow"></div>
       <div class="otp"><svg style="flex:0 0 22px" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3d39b" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>We send you the instruction. Nothing happens until you approve it with an OTP on your phone.</div>
     </div>
-    <div class="which"><b>It also decides which fund pays you this month.</b> It looks at how much each of your funds has gained, how big a share it is of your savings, and how it has done in the past.</div>
   </div>
 </section>
 <section class="alt rv" id="newmoney">
   <div class="wrap">
     <div class="eyebrow">When you invest</div>
     <h2 id="how-money-put">How your money is put in</h2>
-    <p>We do not always put all your money into equities or equity mutual funds on day one. It depends on the market that month:</p>
-    <div class="states">
-      <div class="state"><span class="dot" style="background:var(--good)"></span><p><b>Market steady and rising:</b> invested in one go.</p></div>
-      <div class="state"><span class="dot" style="background:var(--terra)"></span><p><b>Market very high:</b> more goes into gold and debt funds; equities are bought slowly, in parts.</p></div>
-      <div class="state"><span class="dot" style="background:var(--amber)"></span><p><b>Market falling:</b> equities are bought slowly over a few months, at lower prices.</p></div>
-    </div>
+    <p>Depending on market conditions, your money is invested in one go or in steps. You see and approve the plan first.</p>
   </div>
 </section>
 <section class="rv" id="cheap-or-costly">
   <div class="wrap">
     <div class="eyebrow">Is the market cheap or expensive?</div>
     <h2 id="when-market-too-high-semp">When the market is too high, SEMP plays safe</h2>
-    <div class="gauge">
-      <svg viewBox="0 -14 320 196" role="img" aria-label="Gauge from cheap to overheated">
-        <path d="M30 160 A130 130 0 0 1 116 38" stroke="#2f7a4a" stroke-width="22" fill="none"/>
-        <path d="M120 36 A130 130 0 0 1 200 36" stroke="#a0b291" stroke-width="22" fill="none"/>
-        <path d="M204 38 A130 130 0 0 1 290 160" stroke="#ab5637" stroke-width="22" fill="none"/>
-        <text x="22" y="178" font-size="13" fill="#2f7a4a" font-weight="700">Cheap</text>
-        <text x="146" y="2" font-size="13" fill="#4e594f" font-weight="700">Fair</text>
-        <text x="228" y="178" font-size="13" fill="#ab5637" font-weight="700">Overheated</text>
-        <path d="M57.0 160.0L49.0 160.0M57.6 132.6L52.8 131.3M68.2 107.0L63.9 104.5M87.2 87.2L81.5 81.5M107.0 68.2L104.5 63.9M132.6 57.6L131.3 52.8M160.0 57.0L160.0 49.0M187.4 57.6L188.7 52.8M213.0 68.2L215.5 63.9M232.8 87.2L238.5 81.5M251.8 107.0L256.1 104.5M262.4 132.6L267.2 131.3M263.0 160.0L271.0 160.0" stroke="#b9b2a5" stroke-width="2" stroke-linecap="round"/>
-        <g class="needle"><path d="M160 48 L165 158 Q160 166 155 158 Z" fill="#141d16"/></g>
-        <circle cx="160" cy="160" r="11" fill="#141d16"/><circle cx="160" cy="160" r="4" fill="#f3d39b"/>
-      </svg>
-    </div>
-    <p><b>You cannot tell from one number if the market is expensive.</b> For example, Nifty at 24,000 was expensive in June 2024. But the same 24,000 can be cheap in November 2026, because companies are earning more by then.</p>
-    <div class="pe">
-      <div><b>P/E 20</b>Cheap at one time…</div>
-      <div><b>P/E 20</b>…expensive at another</div>
-    </div>
-    <p class="small muted">(P/E tells you how many years of company profit you are paying for when you invest in equities.)</p>
-    <p>Many things decide whether the market is cheap or costly: interest rates, how fast companies are growing, and the mood of investors. Our AI looks at all of these together, using ~20 years of history. It judges this far better than a fixed formula can.</p>
-    <div class="states">
-      <div class="state"><span class="dot" style="background:var(--terra)"></span><p><b>Market too high:</b> SEMP moves some money to gold and debt funds.</p></div>
-      <div class="state"><span class="dot" style="background:var(--good)"></span><p><b>Market cheap:</b> SEMP moves money into equity mutual funds, to gain when prices rise.</p></div>
-      <div class="state"><span class="dot" style="background:var(--sage)"></span><p><b>Market fairly priced:</b> nothing changes.</p></div>
-    </div>
+    <p>SEMP adjusts the mix of equities, gold and debt as market conditions change.</p>
   </div>
 </section>
 <section class="alt rv" id="tested">
   <div class="wrap">
     <div class="eyebrow">How we tested it</div>
     <h2 id="tested-semp-20-000-possible">We tested SEMP on 20,000 possible scenarios<sup class="m">2</sup></h2>
-    <p>We tried 3.6 million combinations of 98 mutual funds. Then we ran the plan through 20,000 simulated 20-year scenarios: some good, some very bad.</p>
+    <p>We ran the plan through 20,000 simulated 20-year scenarios: some good, some very bad.</p>
     <p class="read"><b>How to read this:</b> each dot stands for 200 of the 20,000 scenarios. <b style="color:var(--bad)">Red</b> means the money ran out.</p>
     <div class="card">
       <div class="dotpair">
@@ -1299,9 +1253,9 @@ vplay.addEventListener("click",function(){
   C={e:"#2f7a4a",g:"#d9a441",d:"#a3aca5"},PI={e:0,g:1,d:2},PX=[62,172,282],
   V=[20,20,20,20,20,20,17,18,20,23,22,20],
   LV=[[.34,.45,.6,.74,.6,.45,.31,.36,.47,.58,.65,.72],[.62,.62,.62,.62,.54,.56,.48,.5,.42,.42,.42,.42],[.6,.6,.6,.6,.6,.52,.52,.45,.45,.45,.45,.45]],
-  T=["Market rising: ₹20,000 from equities.","Market rising: ₹20,000 from equities.","Market rising: ₹20,000 from equities.","Market high: ₹20,000 from equities, booking the gains.",
-     "Market falling: ₹20,000 from gold. Equities rest.","Market falling: ₹20,000 from debt. Equities rest.","Market at the bottom: paid from gold. The payment dipped to about ₹17,000.","Market at the bottom: paid from debt. The payment dipped to about ₹18,000.",
-     "Market recovering: ₹20,000 from gold, so equities get time.","Market recovered: from equities, plus part of what was held back. About ₹23,000.","Market rising: from equities, plus the rest of what was held back. About ₹22,000.","Market rising: ₹20,000 from equities."];
+  T=["₹20,000 from equities.","₹20,000 from equities.","₹20,000 from equities.","₹20,000 from equities.",
+     "₹20,000 from gold. Equities rest.","₹20,000 from debt. Equities rest.","Paid from gold. The payment dipped to about ₹17,000.","Paid from debt. The payment dipped to about ₹18,000.",
+     "₹20,000 from gold, so equities get time to recover.","From equities, plus part of what was held back. About ₹23,000.","From equities, plus the rest of what was held back. About ₹22,000.","₹20,000 from equities."];
  var bars=$("#calBars"),mon=$("#calMonths"),line=$("#calLine"),area=$("#calArea"),dot=$("#calDot"),cap=$("#calCap"),coin=$("#calCoin"),rest=$("#calRest"),h="",m="",vh="",x0=24,st=26.4,w=21,base=278,sc=1.6;
  function my(j){return 14+(Y[j]-34)/46*44;}
  for(var i=0;i<12;i++){var x=x0+i*st,hh=V[i]*sc;h+='<rect class="bar" x="'+x.toFixed(1)+'" y="'+(base-hh).toFixed(1)+'" width="'+w+'" height="'+hh.toFixed(1)+'" rx="4" fill="'+C[S[i]]+'"/>';m+='<text x="'+(x+w/2).toFixed(1)+'" y="294">'+M[i].charAt(0)+'</text>';
@@ -1331,20 +1285,9 @@ vplay.addEventListener("click",function(){
   P.forEach(function(a,i){var c=i===cur;a.classList.toggle("cur",c);a.textContent=c?(i+1)+" · "+a.getAttribute("data-t"):String(i+1);});}
  window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();})();
 
-/* fit quiz */
-var ans={};
-$$("#fit .q").forEach(function(q){$$("button",q).forEach(function(b){b.addEventListener("click",function(){
-  $$("button",q).forEach(function(x){x.classList.remove("on")});b.classList.add("on");ans[q.getAttribute("data-q")]=b.getAttribute("data-v");
-  var r=$("#fitRes");if(Object.keys(ans).length<4)return;
-  r.className="result show";
-  if(ans["2"]==="y"){r.classList.add("no");r.textContent="Keep this money in an FD or a liquid fund. SEMP works best for money you won't need for at least 3 years.";}
-  else if(ans["1"]==="y"&&ans["4"]==="y"){r.classList.add("good");r.textContent=ans["3"]==="y"?"SEMP is built for people like you. Have a look below, or ask us anything.":"SEMP could suit you. Values move with markets, but the monthly amount is designed to stay steady. Ask us how.";}
-  else{r.classList.add("blue");r.textContent="SEMP may not be what you need right now. Read on, or ask us anything on WhatsApp.";}
-});});});
-
 /* comparison */
 var rows=["What you get each month","How long it lasts","Your savings","Can it grow?","Tax","Taking money out","What can go wrong"];
-var semp=["About 1% a month: ₹20,000 on ₹20 lakh","Built to last; in tests ₹45 lakh was still invested¹","Stay yours and go to your nominee","Yes, and it plays safe when the market is too high","Only on the profit part, about 6% of the payment¹","Any amount, any day, in 3 working days","Payment can dip to ₹14,000 in a crash, and is made up later"];
+var semp=["About 1% a month: ₹20,000 on ₹20 lakh","Built to last; in tests ₹45 lakh was still invested¹","Stay yours and go to your nominee","Yes, and SEMP adjusts the mix as the market changes","Only on the profit part, about 6% of the payment¹","Any amount, any day, in 3 working days","Payment can dip to ₹14,000 in a crash, and is made up later"];
 var other={
  fd:{n:"FD",v:["Fixed interest, which buys less every year as prices rise","Runs out if you take out more than the interest","Shrink every time you take extra out","No","Full interest is taxed as income","Penalty if you break it early","Rising prices and tax eat it up"]},
  scss:{n:"SCSS",v:["8.2% a year, paid every 3 months","5 years, extendable by 3","Returned at the end","No","Full interest is taxed as income","Cannot take out part of it","Government can change the rate"]},
@@ -1473,40 +1416,26 @@ up.addEventListener("click",function(){if(ret==null)return;var el=retEl,y=ret;re
 })();
 </script>
 <script>
-/* actual payouts chart (back-test, Sep 2007 to Nov 2026) */
+/* yearly average chart */
 (function(){var svg=document.getElementById("apSvg");if(!svg)return;
- var V=[20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,18800,18600,18200,18000,17800,17600,17400,17200,17400,17800,18000,18200,18200,18800,19200,18600,18800,19200,19400,19400,20000,20000,20200,20800,21000,20600,20200,19600,19600,19600,19800,19600,19600,19800,19800,19800,19800,19800,19000,19000,19200,19200,19200,19200,19200,19200,19200,19600,19600,19800,19800,19600,18400,17800,17800,17600,17000,16600,16800,16800,16800,16800,17000,16800,17000,17600,18000,21000,23000,22600,23200,23400,23400,23400,23200,22800,22600,22200,21800,21600,21000,21200,20600,20600,20600,20600,20600,20400,20000,20400,20400,20400,20400,20400,20400,20200,20400,20200,20000,20000,20200,20000,20400,20200,20000,20200,20000,20000,20200,20000,20000,20000,19600,19400,19400,19400,19000,19000,19000,18800,18600,18400,18400,18400,18200,18200,18200,18200,18000,17400,17400,17400,17400,17200,17000,17000,16800,15200,15200,15200,15400,15800,16400,16000,16000,17600,18800,18000,20000,19400,19800,22200,22800,23800,23800,24200,24200,23200,23600,23000,21400,22200,21800,20400,20000,20800,21400,20600,20800,21400,20600,20200,20000,20000,20000,21400,21800,22600,22600,22200,21800,22200,22000,22000,21800,21800,21600,21600,21400,21200,21200,21000,20800,20800,20400,20400,20200,20200,20200,20200,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000,20000],N=V.length,MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
- function lab(i){var m=(8+i)%12,y=2007+Math.floor((8+i)/12);return MON[m]+" "+y}
- function idx(mo,yr){return (yr-2007)*12+MON.indexOf(mo)-8}
- var W=340,H=250,m={l:36,r:8,t:16,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b,y0=14000,y1=25000;
- function x(i){return m.l+i/N*iw} function y(v){return m.t+(1-(v-y0)/(y1-y0))*ih}
- var s="";
- s+='<defs><clipPath id="apAb"><rect x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+(y(20000)-m.t)+'"/></clipPath><clipPath id="apBl"><rect x="'+m.l+'" y="'+y(20000)+'" width="'+iw+'" height="'+(m.t+ih-y(20000))+'"/></clipPath></defs>';
+ var Y0=2007,A=[20000, 19800, 17900, 19800, 19800, 19300, 17700, 20500, 21600, 20400, 20100, 19200, 17900, 16100, 21700, 21500, 21300, 21400, 20100, 20000],N=A.length;
+ var W=340,H=250,m={l:36,r:8,t:16,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b,y1=25000;
+ function x(i){return m.l+i/N*iw} function y(v){return m.t+(1-v/y1)*ih}
+ var s="",bw=iw/N*.68;
  s+='<g font-size="10" fill="#4e594f" font-family="system-ui,sans-serif">';
- for(var v=14000;v<=24000;v+=2000){s+='<line x1="'+m.l+'" x2="'+(m.l+iw)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#ece6da"/>';s+='<text x="'+(m.l-5)+'" y="'+(y(v)+3.5)+'" text-anchor="end">'+(v/1000)+'k</text>';}
- for(var yr=2008;yr<=2026;yr+=3){var xx=x(idx("Jan",yr));s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(m.t+ih)+'" y2="'+(m.t+ih+4)+'" stroke="#8b948d"/><text x="'+xx+'" y="'+(m.t+ih+16)+'" text-anchor="middle">'+yr+'</text>';}
+ for(var v=0;v<=25000;v+=5000){s+='<line x1="'+m.l+'" x2="'+(m.l+iw)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#ece6da"/>';s+='<text x="'+(m.l-5)+'" y="'+(y(v)+3.5)+'" text-anchor="end">'+(v/1000)+'k</text>';}
+ for(var i=0;i<N;i+=3){var xx=x(i+.5);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(m.t+ih)+'" y2="'+(m.t+ih+4)+'" stroke="#8b948d"/><text x="'+xx+'" y="'+(m.t+ih+16)+'" text-anchor="middle">'+(Y0+i)+'</text>';}
  s+='</g>';
- var d="M"+x(0)+","+y(V[0]);for(var i=0;i<N;i++){d+="H"+x(i+1);if(i+1<N)d+="V"+y(V[i+1]);}
- var area=d+"V"+y(20000)+"H"+x(0)+"Z";
- s+='<path d="'+area+'" fill="rgba(47,122,74,.25)" clip-path="url(#apAb)"/><path d="'+area+'" fill="rgba(171,86,55,.25)" clip-path="url(#apBl)"/>';
+ A.forEach(function(v,i){s+='<rect x="'+(x(i)+(iw/N-bw)/2).toFixed(1)+'" y="'+y(v).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(m.t+ih-y(v)).toFixed(1)+'" rx="2" fill="'+(v>=20000?'rgba(47,122,74,.6)':'rgba(171,86,55,.6)')+'"/>';});
  s+='<line x1="'+m.l+'" x2="'+(m.l+iw)+'" y1="'+y(20000)+'" y2="'+y(20000)+'" stroke="#2f7a4a" stroke-width="1.3" stroke-dasharray="5 4"/>';
  s+='<line x1="'+m.l+'" x2="'+(m.l+iw)+'" y1="'+y(15000)+'" y2="'+y(15000)+'" stroke="#ab5637" stroke-width="1.3" stroke-dasharray="5 4"/>';
  s+='<line x1="'+m.l+'" x2="'+(m.l+iw)+'" y1="'+y(14000)+'" y2="'+y(14000)+'" stroke="#b23b2e" stroke-width="1.3" stroke-dasharray="2 3"/>';
- 
- s+='<path d="'+d+'" fill="none" stroke="#8b948d" stroke-width="1.6" stroke-linejoin="round"/>';
- var A=[["Jun",2009,"2008 crash","₹17,200",0,30,"middle"],["Apr",2020,"Covid low","₹15,200",-10,2,"end"],["Oct",2021,"Peak","₹24,200",0,-14,"middle"]];
- s+='<g font-family="system-ui,sans-serif">';
- A.forEach(function(a){var i=idx(a[0],a[1]),cx=x(i+.5),cy=y(V[i]),tx=cx+a[4],ty=cy+a[5];
-  if(a[6]!=="end")s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+tx+'" y2="'+(a[5]>0?ty-10:ty+4)+'" stroke="#8b948d"/>';
-  s+='<circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="#141d16" stroke="#fff" stroke-width="1.5"/>';
-  s+='<text x="'+tx+'" y="'+(a[5]>0?ty:ty-10)+'" text-anchor="'+a[6]+'" font-size="10" font-weight="700" fill="#141d16">'+a[2]+'</text>';
-  s+='<text x="'+tx+'" y="'+(a[5]>0?ty+11:ty+1)+'" text-anchor="'+a[6]+'" font-size="9.5" fill="#4e594f">'+a[3]+'</text>';});
- s+='</g><line id="apX" y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="#4e594f" opacity="0"/><circle id="apD" r="4" fill="#141d16" stroke="#fff" stroke-width="2" opacity="0"/><rect id="apHit" x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'" fill="transparent"/>';
+ s+='<line id="apX" y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="#4e594f" opacity="0"/><circle id="apD" r="4" fill="#141d16" stroke="#fff" stroke-width="2" opacity="0"/><rect id="apHit" x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'" fill="transparent"/>';
  svg.innerHTML=s;
  var tip=document.getElementById("apTip"),xh=document.getElementById("apX"),hd=document.getElementById("apD"),hit=document.getElementById("apHit"),box=document.getElementById("apChart");
- function show(clientX){var r=svg.getBoundingClientRect(),sc=r.width/W,px=(clientX-r.left)/sc,i=Math.max(0,Math.min(N-1,Math.floor((px-m.l)/iw*N))),cx=x(i+.5),cy=y(V[i]);
+ function show(clientX){var r=svg.getBoundingClientRect(),sc=r.width/W,px=(clientX-r.left)/sc,i=Math.max(0,Math.min(N-1,Math.floor((px-m.l)/iw*N))),cx=x(i+.5),cy=y(A[i]),yr=Y0+i;
   xh.setAttribute("x1",cx);xh.setAttribute("x2",cx);xh.setAttribute("opacity",1);hd.setAttribute("cx",cx);hd.setAttribute("cy",cy);hd.setAttribute("opacity",1);
-  var pct=(V[i]*12/2000000*100).toFixed(1);tip.innerHTML=lab(i)+'<br><b>₹'+V[i].toLocaleString("en-IN")+'</b> <span style="color:'+(V[i]>=20000?'#2f7a4a':'#ab5637')+'">'+pct+'% a year</span>';
+  tip.innerHTML=yr+((yr===2007||yr===2026)?' (part year)':'')+'<br><b>₹'+A[i].toLocaleString("en-IN")+'</b> <span style="color:'+(A[i]>=20000?'#2f7a4a':'#ab5637')+'">average a month</span>';
   var br=box.getBoundingClientRect(),left=(r.left-br.left)+cx*sc,top=(r.top-br.top)+cy*sc;tip.style.opacity=1;
   tip.style.left=Math.max(4,Math.min(br.width-tip.offsetWidth-4,left-tip.offsetWidth/2))+"px";tip.style.top=Math.max(0,top-58)+"px";}
  function hide(){tip.style.opacity=0;xh.setAttribute("opacity",0);hd.setAttribute("opacity",0);}
@@ -1514,7 +1443,6 @@ up.addEventListener("click",function(){if(ret==null)return;var el=retEl,y=ret;re
  hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")hide()});
  document.addEventListener("pointerdown",function(e){if(!box.contains(e.target))hide()});
 })();
-
 </script>
 <script>
 /* 100-square grid: share of months in each payment band */
